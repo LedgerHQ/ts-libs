@@ -1,9 +1,11 @@
 import { Challenge, crypto } from "@ledgerhq/hw-ledger-key-ring-protocol";
+import { log } from "@ledgerhq/logs";
 import {
   WalletAuthInvalidChallengeError,
   WalletAuthNoCredentialsError,
   type IdentityProvider,
   type IdPAuthParams,
+  type IdPRefreshParams,
   type KeycloakToken,
 } from "@ledgerhq/auth";
 import getApi, {
@@ -20,8 +22,11 @@ export interface LkrpIdentityProviderStore {
   memberCredentials: MemberCredentials | null;
 }
 
+type IdPSession = { host: string; idPToken: string; owner: string };
+
 export class LkrpIdentityProvider implements IdentityProvider {
   readonly brokerId = "lkrp";
+  private session?: IdPSession;
 
   constructor(private readonly loadTrustchainStore: LoadTrustchainStore) {}
 
@@ -42,7 +47,31 @@ export class LkrpIdentityProvider implements IdentityProvider {
       request.codeVerifier,
     );
 
-    return api.oidcExchangeToken(idPToken, request.clientId);
+    const token = await api.oidcExchangeToken(idPToken, request.clientId);
+    this.session = { host, idPToken, owner: ownerOf(trustchainStore) };
+    return token;
+  }
+
+  /**
+   * Renews the IdP token of the last authentication instead of signing a new challenge. Throws,
+   * so AuthSDK authenticates again, when there was none or the trustchain or member changed since.
+   */
+  async refresh({ clientId }: IdPRefreshParams): Promise<KeycloakToken> {
+    const session = this.session;
+    if (!session || session.owner !== ownerOf(await this.loadTrustchainStore())) {
+      throw new Error("no IdP token of the current member to refresh");
+    }
+    const api = getApi(`https://${session.host}`);
+    try {
+      const idPToken = await api.oidcRefreshToken(session.idPToken);
+      const token = await api.oidcExchangeToken(idPToken, clientId);
+      this.session = { ...session, idPToken };
+      return token;
+    } catch (error) {
+      // String() keeps a network error's request config, with its bearer IdP token, out of the logs
+      log("trustchain", "IdP token refresh failed", { error: String(error) });
+      throw error;
+    }
   }
 
   private async signChallenge(
@@ -79,6 +108,10 @@ export class LkrpIdentityProvider implements IdentityProvider {
       throw new WalletAuthInvalidChallengeError();
     }
   }
+}
+
+function ownerOf(store: LkrpIdentityProviderStore | undefined): string {
+  return `${store?.trustchain?.rootId ?? ""} ${store?.memberCredentials?.pubkey ?? ""}`;
 }
 
 type LoadTrustchainStore = () =>
