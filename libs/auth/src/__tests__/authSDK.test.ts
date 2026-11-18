@@ -35,6 +35,8 @@ describe("AuthSDK", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     queryFn.mockReset();
+    identityProvider.authenticate.mockReset();
+    keycloakService.getChallenge.mockReset();
     queryFn.mockReturnValue(Promise.resolve());
 
     keycloakService.getChallenge.mockResolvedValue("challenge");
@@ -360,7 +362,218 @@ describe("AuthSDK", () => {
 
     expect(queryFn).not.toHaveBeenCalled();
   });
+
+  describe("identity provider refresh", () => {
+    const staleToken = {
+      accessToken: makeJwt({ exp: now() + 2 }),
+      tokenType: "Bearer",
+    };
+    const freshToken = { accessToken: makeJwt({ exp: now() + 3600 }), tokenType: "Bearer" };
+
+    it("uses the identity provider's refresh when it has one", async () => {
+      const refresh = jest.fn().mockResolvedValue(freshToken);
+      identityProvider.authenticate.mockResolvedValueOnce(staleToken);
+      const sdk = new AuthSDK(config, {
+        provider: { ...identityProvider, refresh },
+        keycloakService,
+      });
+
+      await sdk.withToken({ queryFn });
+      await sdk.withToken({ queryFn });
+
+      expect(refresh).toHaveBeenCalledWith({ token: staleToken, clientId: config.clientId });
+      expect(refresh).toHaveBeenCalledTimes(1);
+      expect(queryFn).toHaveBeenLastCalledWith(freshToken);
+      expect(identityProvider.authenticate).toHaveBeenCalledTimes(1);
+    });
+
+    it("passes each AuthSDK's own client to a shared identity provider's refresh", async () => {
+      const refresh = jest.fn().mockResolvedValue(freshToken);
+      const provider = { ...identityProvider, refresh };
+      identityProvider.authenticate.mockResolvedValue(staleToken);
+      const first = new AuthSDK(config, { provider, keycloakService });
+      const second = new AuthSDK(
+        { ...config, clientId: "other-client" },
+        { provider, keycloakService },
+      );
+
+      await first.withToken({ queryFn });
+      await second.withToken({ queryFn });
+      await first.withToken({ queryFn });
+      await second.withToken({ queryFn });
+
+      expect(refresh).toHaveBeenNthCalledWith(1, { token: staleToken, clientId: config.clientId });
+      expect(refresh).toHaveBeenNthCalledWith(2, { token: staleToken, clientId: "other-client" });
+      expect(refresh).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+      ["fails", () => Promise.reject(new Error("refresh failed"))],
+      ["returns no access token", () => Promise.resolve({ tokenType: "Bearer", accessToken: "" })],
+    ])(
+      "authenticates again when the identity provider's refresh %s",
+      async (_name, refreshImpl) => {
+        const refresh = jest.fn(refreshImpl);
+        identityProvider.authenticate
+          .mockResolvedValueOnce(staleToken)
+          .mockResolvedValueOnce(freshToken);
+        const sdk = new AuthSDK(config, {
+          provider: { ...identityProvider, refresh },
+          keycloakService,
+        });
+
+        await sdk.withToken({ queryFn });
+        await sdk.withToken({ queryFn });
+
+        expect(refresh).toHaveBeenCalledWith({ token: staleToken, clientId: config.clientId });
+        expect(refresh).toHaveBeenCalledTimes(1);
+        expect(queryFn).toHaveBeenLastCalledWith(freshToken);
+        expect(identityProvider.authenticate).toHaveBeenCalledTimes(2);
+      },
+    );
+
+    it("authenticates again instead of refreshing when queryFn asks for a retry", async () => {
+      const validToken = { ...staleToken, accessToken: makeJwt({ exp: now() + 3600 }) };
+      const refresh = jest.fn().mockResolvedValue(staleToken);
+      identityProvider.authenticate
+        .mockResolvedValueOnce(validToken)
+        .mockResolvedValueOnce(freshToken);
+      const retryableResult = { status: 401 };
+      queryFn.mockResolvedValueOnce(retryableResult).mockResolvedValueOnce({ status: 200 });
+
+      await new AuthSDK(config, {
+        provider: { ...identityProvider, refresh },
+        keycloakService,
+      }).withToken({ queryFn, refreshAndRetryWhen: result => result === retryableResult });
+
+      expect(refresh).not.toHaveBeenCalled();
+      expect(identityProvider.authenticate).toHaveBeenCalledTimes(2);
+      expect(queryFn).toHaveBeenCalledTimes(2);
+      expect(queryFn).toHaveBeenLastCalledWith(freshToken);
+    });
+
+    it("keeps refreshing a token that refresh produced once it expires", async () => {
+      const staleRefreshedToken = { ...staleToken, accessToken: makeJwt({ exp: now() + 1 }) };
+      const refresh = jest
+        .fn()
+        .mockResolvedValueOnce(staleRefreshedToken)
+        .mockResolvedValueOnce(freshToken);
+      identityProvider.authenticate.mockResolvedValueOnce(staleToken);
+      const sdk = new AuthSDK(config, {
+        provider: { ...identityProvider, refresh },
+        keycloakService,
+      });
+
+      await sdk.withToken({ queryFn });
+      await sdk.withToken({ queryFn });
+      await sdk.withToken({ queryFn });
+
+      expect(refresh).toHaveBeenNthCalledWith(2, {
+        token: staleRefreshedToken,
+        clientId: config.clientId,
+      });
+      expect(queryFn).toHaveBeenLastCalledWith(freshToken);
+      expect(identityProvider.authenticate).toHaveBeenCalledTimes(1);
+    });
+
+    it("authenticates at once on a retry during another authentication", async () => {
+      const validToken = { accessToken: makeJwt({ exp: now() + 3600 }), tokenType: "Bearer" };
+      const retryable = { status: 401 };
+      const authenticationStarted = createDeferred<void>();
+      const authentication = createDeferred<typeof validToken>();
+      const secondAnswer = createDeferred<typeof retryable>();
+      identityProvider.authenticate
+        .mockResolvedValueOnce(validToken)
+        .mockImplementationOnce(() => {
+          authenticationStarted.resolve();
+          return authentication.promise;
+        })
+        .mockResolvedValueOnce(freshToken);
+      const firstQuery = jest
+        .fn()
+        .mockResolvedValueOnce(retryable)
+        .mockResolvedValueOnce({ status: 200 });
+      const secondQuery = jest
+        .fn()
+        .mockReturnValueOnce(secondAnswer.promise)
+        .mockResolvedValueOnce({ status: 200 });
+      const refreshAndRetryWhen = (result: unknown) => result === retryable;
+      const refresh = jest.fn().mockResolvedValue(staleToken);
+      const sdk = new AuthSDK(config, {
+        provider: { ...identityProvider, refresh },
+        keycloakService,
+      });
+
+      const first = sdk.withToken({ queryFn: firstQuery, refreshAndRetryWhen });
+      const second = sdk.withToken({ queryFn: secondQuery, refreshAndRetryWhen });
+      await authenticationStarted.promise;
+      secondAnswer.resolve(retryable);
+
+      await expect(second).resolves.toEqual({ status: 200 });
+      expect(secondQuery).toHaveBeenLastCalledWith(freshToken);
+      expect(identityProvider.authenticate).toHaveBeenCalledTimes(3);
+      expect(refresh).not.toHaveBeenCalled();
+
+      authentication.resolve(validToken);
+      await expect(first).resolves.toEqual({ status: 200 });
+    });
+
+    it("authenticates at once on a retry during a refresh, and keeps that login", async () => {
+      const refreshedToken = {
+        accessToken: makeJwt({ exp: now() + 3600, sub: "refreshed" }),
+        tokenType: "Bearer",
+      };
+      const retryable = { status: 401 };
+      const queried = createDeferred<void>();
+      const answer = createDeferred<typeof retryable>();
+      const refreshStarted = createDeferred<void>();
+      const refreshed = createDeferred<typeof refreshedToken>();
+      const refresh = jest.fn(() => {
+        refreshStarted.resolve();
+        return refreshed.promise;
+      });
+      identityProvider.authenticate
+        .mockResolvedValueOnce(staleToken)
+        .mockResolvedValueOnce(freshToken);
+      const retriedQuery = jest
+        .fn()
+        .mockImplementationOnce(() => {
+          queried.resolve();
+          return answer.promise;
+        })
+        .mockResolvedValueOnce({ status: 200 });
+      const sdk = new AuthSDK(config, {
+        provider: { ...identityProvider, refresh },
+        keycloakService,
+      });
+
+      const retried = sdk.withToken({
+        queryFn: retriedQuery,
+        refreshAndRetryWhen: result => result === retryable,
+      });
+      await queried.promise;
+      const renewing = sdk.withToken({ queryFn });
+      await refreshStarted.promise;
+      answer.resolve(retryable);
+
+      await expect(retried).resolves.toEqual({ status: 200 });
+      expect(retriedQuery).toHaveBeenLastCalledWith(freshToken);
+
+      refreshed.resolve(refreshedToken);
+      await renewing;
+      expect(queryFn).toHaveBeenLastCalledWith(refreshedToken);
+
+      await sdk.withToken({ queryFn });
+      expect(queryFn).toHaveBeenLastCalledWith(freshToken);
+      expect(refresh).toHaveBeenCalledTimes(1);
+      expect(identityProvider.authenticate).toHaveBeenCalledTimes(2);
+    });
+  });
 });
+
+function now(): number {
+  return Math.floor(Date.now() / 1000);
+}
 
 function createDeferred<T>() {
   let resolve!: (value: T) => void;

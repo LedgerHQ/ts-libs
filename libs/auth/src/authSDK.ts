@@ -67,7 +67,7 @@ export class AuthSDK {
       }
 
       if (this.token === cachedToken) {
-        this.token = this.createTokenPromise();
+        this.token = this.createTokenPromise(token);
       }
       return this.token;
     }
@@ -76,14 +76,33 @@ export class AuthSDK {
     return this.token;
   }
 
-  private createTokenPromise(): Promise<KeycloakToken> {
-    const tokenPromise = this.fetchToken().catch(error => {
+  private createTokenPromise(previousToken?: KeycloakToken): Promise<KeycloakToken> {
+    const tokenPromise = this.refreshOrFetch(previousToken).catch(error => {
       if (this.token === tokenPromise) {
         this.token = undefined;
       }
       throw error;
     });
     return tokenPromise;
+  }
+
+  private async refreshOrFetch(previousToken?: KeycloakToken): Promise<KeycloakToken> {
+    if (previousToken !== undefined && this.idP.refresh !== undefined) {
+      try {
+        const refreshedToken = await this.idP.refresh({
+          token: previousToken,
+          clientId: this.config.clientId,
+        });
+        if (refreshedToken.accessToken) {
+          return refreshedToken;
+        }
+      } catch {
+        return this.fetchToken();
+      }
+    }
+    // no Keycloak refresh_token grant here: Ledger Live's client (ledger-keycloak) refuses it
+    // (401 unauthorized_client on staging), so a provider without refresh authenticates again
+    return this.fetchToken();
   }
 
   private async fetchToken(): Promise<KeycloakToken> {
