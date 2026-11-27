@@ -1,5 +1,4 @@
 import {
-  AddMemberOptions,
   GetOrCreateTrustchainCallbacks,
   JWT,
   MemberCredentials,
@@ -16,7 +15,7 @@ import {
 import { Permissions } from "@ledgerhq/hw-ledger-key-ring-protocol";
 import { TrustchainEjected } from "./errors";
 import getApi from "./api";
-import { assertPermissions, samePermissions } from "./permissions";
+import { assertPermissions } from "./permissions";
 
 const mockedLiveCredentialsPrivateKey = "mock-private-key";
 const ROOT_ID = "mock-root-id";
@@ -290,11 +289,7 @@ export class MockSDK implements TrustchainSDK {
     trustchain: Trustchain,
     memberCredentials: MemberCredentials,
     member: TrustchainMember,
-    options?: AddMemberOptions,
   ): Promise<void> {
-    if (options?.path !== undefined || options?.deviceId !== undefined) {
-      throw new Error("addMember with a path or a device is not mocked");
-    }
     assertPermissions(member.permissions);
     assertTrustchain(trustchain);
     assertLiveCredentials(memberCredentials);
@@ -311,11 +306,6 @@ export class MockSDK implements TrustchainSDK {
       throw new TrustchainEjected(`application stream ${path} is closed`);
     }
     const current = app.members.find(m => m.id.toLowerCase() === member.id.toLowerCase());
-    if (current && !samePermissions(current.permissions, member.permissions)) {
-      throw new Error(
-        `member ${member.id} is already in ${path} with permissions ${current.permissions}`,
-      );
-    }
     if (!current) app.members.push({ ...member, permissions: member.permissions >>> 0 });
   }
 
@@ -337,8 +327,28 @@ export class MockSDK implements TrustchainSDK {
     return Promise.reject(new Error("getStreams is not mocked"));
   }
 
+  getApplicationStream(): Promise<TrustchainStream | undefined> {
+    return Promise.reject(new Error("getApplicationStream is not mocked"));
+  }
+
+  addMemberToApplicationWithDevice(): Promise<string> {
+    return Promise.reject(new Error("addMemberToApplicationWithDevice is not mocked"));
+  }
+
+  addMemberToStreamWithDevice(): Promise<void> {
+    return Promise.reject(new Error("addMemberToStreamWithDevice is not mocked"));
+  }
+
   createStreamWithDevice(): Promise<void> {
     return Promise.reject(new Error("createStreamWithDevice is not mocked"));
+  }
+
+  prepareApplicationStreamRotationWithDevice(): Promise<Trustchain> {
+    return Promise.reject(new Error("prepareApplicationStreamRotationWithDevice is not mocked"));
+  }
+
+  closeApplicationStreamWithDevice(): Promise<boolean> {
+    return Promise.reject(new Error("closeApplicationStreamWithDevice is not mocked"));
   }
 
   closeStreamWithDevice(): Promise<boolean> {
