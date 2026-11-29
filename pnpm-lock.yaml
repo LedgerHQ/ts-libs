@@ -733,7 +733,7 @@ importers:
     dependencies:
       bitcoinjs-lib:
         specifier: ^7.0.4
-        version: 7.0.4(typescript@7.0.2)
+        version: 7.0.5(typescript@7.0.2)
       varuint-bitcoin:
         specifier: ^2.0.1
         version: 2.0.1
@@ -2777,8 +2777,8 @@ packages:
   bip39@3.1.2:
     resolution: {integrity: sha512-inxKLEH+Weos8f5rBYNKuOrpOIcNWtKnrLur9x72s4Cb8w4Mm0jJktUPkev7+1pQuivxFqkiut9+AcrwunLHxA==}
 
-  bitcoinjs-lib@7.0.4:
-    resolution: {integrity: sha512-aAPVW36PHKDodJbLMdKQiuPAmXt50BQPBQUvyZWZRYFI8lkdg8EqcklmT1t8X6izAJ74rhaHuOOqkbVlDtJrPg==}
+  bitcoinjs-lib@7.0.5:
+    resolution: {integrity: sha512-xH24P1ile3QtyChzX1ITitcgpfZgDzG986gy1glbGXFsvcSnRX0P6p4m3nuTQfJ+j97va8py0leEK7xG8oxMqQ==}
     engines: {node: '>=18.0.0'}
 
   bl@4.1.0:
@@ -6425,7 +6425,7 @@ snapshots:
     dependencies:
       '@noble/hashes': 1.8.0
 
-  bitcoinjs-lib@7.0.4(typescript@7.0.2):
+  bitcoinjs-lib@7.0.5(typescript@7.0.2):
     dependencies:
       '@noble/hashes': 1.8.0
       bech32: 2.0.0
