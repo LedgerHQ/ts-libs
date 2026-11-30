@@ -38,6 +38,13 @@ export type TokenState =
 export interface IdentityProvider {
   brokerId: string;
   authenticate(request: IdPAuthParams): Promise<KeycloakToken>;
+  /**
+   * Return a new token when the cached one is no longer valid: expiring, expired or without a
+   * readable expiry. When it is missing, throws or returns no access token, AuthSDK authenticates
+   * again and drops the error, so report failures inside refresh. A token that refreshAndRetryWhen
+   * rejects is not refreshed: AuthSDK authenticates again.
+   */
+  refresh?(request: IdPRefreshParams): Promise<KeycloakToken>;
 }
 
 export type IdPAuthParams = {
@@ -45,6 +52,12 @@ export type IdPAuthParams = {
   clientId: string;
   redirectUri: string;
   codeVerifier?: string;
+};
+
+export type IdPRefreshParams = {
+  token: KeycloakToken;
+  /** AuthSDK's client, which the new token is for */
+  clientId: string;
 };
 
 /**
