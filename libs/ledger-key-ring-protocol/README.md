@@ -20,8 +20,10 @@ const provider = new LkrpIdentityProvider(() => store.getState().trustchain);
 ```
 
 The callback may return the credentials directly or as a promise, allowing headless
-consumers to load secrets from external storage. It is called for every authentication;
-results are passed directly to challenge signing and are not retained by the provider.
+consumers to load secrets from external storage. It is called for every authentication and
+refresh. The private key only signs the challenge and is not retained; the provider keeps the
+IdP token of its last login, with the trustchain and member it was issued for, so `refresh`
+can renew the Keycloak token without a new challenge.
 
 ## Testing the SDK with recorded scenarios
 
