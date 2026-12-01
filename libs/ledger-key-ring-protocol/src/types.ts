@@ -318,7 +318,8 @@ export interface TrustchainSDK {
    * Create the stream at `path` (laid out as in addMemberToStreamWithDevice) with the device, with
    * `member` in it. Only the device can derive the key of a new stream. Refuses a stream that
    * already exists (add members to it with addMemberToStreamWithDevice), a generation replaced by
-   * a newer one, and the ancestor streams addMemberToStreamWithDevice refuses.
+   * a newer one, a generation that is not the next one (the first generation is 0'), and the
+   * ancestor streams addMemberToStreamWithDevice refuses.
    */
   createStreamWithDevice(
     deviceId: string,
