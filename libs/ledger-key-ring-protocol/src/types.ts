@@ -335,7 +335,9 @@ export interface TrustchainSDK {
    * generation with the same permissions. When a previous call already created the next
    * generation with only that member, returns it without a device signature. Does not close the
    * current generation, and it can no longer be closed afterwards: the backend stops listing it, so
-   * closeApplicationStreamWithDevice resolves to false.
+   * closeApplicationStreamWithDevice resolves to false. To close it, sign the close with
+   * signStreamCloseWithDevice before calling this, and send it with sendStreamCloseWithDevice
+   * once the members are moved.
    */
   prepareApplicationStreamRotationWithDevice(
     deviceId: string,
@@ -358,7 +360,8 @@ export interface TrustchainSDK {
   /**
    * Close the stream at `path` (laid out as in addMemberToStreamWithDevice) with the device.
    * Resolves to false when it is missing (including a generation replaced by a newer one) or
-   * already closed.
+   * already closed. Closing the application stream of the SDK ejects every member: use
+   * destroyApplication for that.
    */
   closeStreamWithDevice(
     deviceId: string,
@@ -386,6 +389,39 @@ export interface TrustchainSDK {
    * cacheDeviceJwt.
    */
   hasOwnDeviceJwt(): boolean;
+
+  /**
+   * Sign with the device the close of the open stream at `path`, without sending it. Resolves to
+   * undefined when the stream is missing (including a generation replaced by a newer one) or
+   * already closed. Send the result with sendStreamCloseWithDevice, also after the next generation
+   * exists. The close is built on the last block of the stream, so the backend is expected to
+   * refuse it once another block is added to the stream.
+   */
+  signStreamCloseWithDevice(
+    deviceId: string,
+    trustchain: Trustchain,
+    path: string,
+    callbacks?: TrustchainDeviceCallbacks,
+  ): Promise<SignedStreamClose | undefined>;
+
+  /**
+   * Send the close signed by signStreamCloseWithDevice. Rejects a close that is not a single
+   * CloseStream block, and when the backend refuses it. The backend, not the SDK, checks that the
+   * block closes the stream at `close.path`.
+   */
+  sendStreamCloseWithDevice(
+    deviceId: string,
+    trustchain: Trustchain,
+    close: SignedStreamClose,
+    callbacks?: TrustchainDeviceCallbacks,
+  ): Promise<void>;
+}
+
+/** The device-signed close of a stream, to send later with sendStreamCloseWithDevice. */
+export interface SignedStreamClose {
+  path: string;
+  /** Hex of the encoded close block. */
+  blocks: string[];
 }
 
 export interface TrustchainDeviceCallbacks {
