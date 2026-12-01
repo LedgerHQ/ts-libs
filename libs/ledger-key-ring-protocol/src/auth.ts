@@ -13,7 +13,8 @@ export async function genericWithJWT<T>(
 ): Promise<T> {
   function refresh(jwt: JWT) {
     return refreshAuth(jwt).catch(e => {
-      log("trustchain", "JWT refresh failed, reauthenticating", e);
+      // String() keeps a network error's request config, with its bearer JWT, out of the logs
+      log("trustchain", "JWT refresh failed", { error: String(e) });
       const { hasExpired } = throwIfJwtRejected(e);
       if (hasExpired) {
         return auth();

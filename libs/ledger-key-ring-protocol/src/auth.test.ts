@@ -1,3 +1,4 @@
+import { type Log, listen } from "@ledgerhq/logs";
 import { genericWithJWT } from "./auth";
 import { TrustchainNotAllowed, TrustchainOutdated } from "./errors";
 import { JWT } from "./types";
@@ -107,6 +108,32 @@ describe("genericWithJWT", () => {
 
     await expect(genericWithJWT(job, initialJwt, auth, jest.fn())).rejects.toBe(error);
     expect(auth).not.toHaveBeenCalled();
+  });
+
+  it("keeps the jwt out of the log when its refresh gets no response", async () => {
+    const transportError = Object.assign(new Error("Network Error"), {
+      name: "AxiosError",
+      config: { headers: { Authorization: "Bearer secret-jwt" } },
+    });
+    const job = jest
+      .fn()
+      .mockRejectedValue(ledgerNetworkError("JWT is expired, please call /refresh"));
+    const refreshAuth = jest.fn().mockRejectedValue(transportError);
+    const logs: Log[] = [];
+    const unsubscribe = listen(entry => logs.push(entry));
+
+    try {
+      await expect(genericWithJWT(job, initialJwt, jest.fn(), refreshAuth)).rejects.toBe(
+        transportError,
+      );
+    } finally {
+      unsubscribe();
+    }
+
+    expect(logs.filter(({ message }) => message === "JWT refresh failed")).toEqual([
+      expect.objectContaining({ type: "trustchain", data: { error: "AxiosError: Network Error" } }),
+    ]);
+    expect(JSON.stringify(logs)).not.toContain("secret-jwt");
   });
 
   it("keys off the status rather than the error class name", async () => {
