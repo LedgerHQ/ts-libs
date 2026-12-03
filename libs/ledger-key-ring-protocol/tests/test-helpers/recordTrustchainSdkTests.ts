@@ -7,7 +7,14 @@ import { DeviceModelId } from "@ledgerhq/devices";
 import { crypto, TRUSTCHAIN_APP_NAME } from "@ledgerhq/hw-ledger-key-ring-protocol";
 import { setNetworkState } from "@ledgerhq/live-network";
 import { TRUSTCHAIN_API_STAGING } from "./config";
-import { RecorderConfig, ScenarioOptions, genSeed, recorderConfigDefaults } from "./types";
+import {
+  RecordedTransaction,
+  RecorderConfig,
+  ScenarioOptions,
+  genSeed,
+  recorderConfigDefaults,
+} from "./types";
+import { redactJwts } from "./redactJwts";
 import { getSdk } from "../../src";
 import { WithDevice } from "../../src/types";
 
@@ -67,7 +74,7 @@ export async function recordTestTrustchainSdk(
   };
 
   // listen to network with msw to be able to replay in our future tests
-  const transactions: Transaction[] = [];
+  const transactions: RecordedTransaction[] = [];
   const bodyReads: Array<Promise<void>> = [];
   // The request body is consumed by the time `response:bypass` fires, so we
   // snapshot it from a clone at `request:start` and merge it back by requestId.
@@ -87,7 +94,7 @@ export async function recordTestTrustchainSdk(
   });
   server.events.on("response:bypass", ({ response, request, requestId }) => {
     if (isSpeculosRequest(request.url)) return; // ignore speculos requests
-    const transaction: Transaction = {
+    const transaction: RecordedTransaction = {
       request: {
         url: request.url,
         method: request.method,
@@ -185,7 +192,7 @@ export async function recordTestTrustchainSdk(
     const json = {
       apdus: recordStore.toString(),
       crypto: { randomBytesOutputs, randomKeypairOutputs },
-      http: { transactions },
+      http: { transactions: redactJwts(transactions) },
     };
     await fsPromises.writeFile(file, JSON.stringify(json, null, 2));
   }
@@ -227,17 +234,3 @@ function headersToJson(headers: Headers, exclude?: Set<string>) {
   }
   return obj;
 }
-
-type Transaction = {
-  request: {
-    url: string;
-    method: string;
-    headers: Record<string, string>;
-    body?: string;
-  };
-  response: {
-    status: number;
-    headers: Record<string, string>;
-    body?: string;
-  };
-};

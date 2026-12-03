@@ -44,3 +44,17 @@ export const recorderConfigDefaults = {
 };
 
 export const genSeed = () => generateMnemonic(256);
+
+export type RecordedTransaction = {
+  request: {
+    url: string;
+    method: string;
+    headers: Record<string, string>;
+    body?: string;
+  };
+  response: {
+    status: number;
+    headers: Record<string, string>;
+    body?: string;
+  };
+};
