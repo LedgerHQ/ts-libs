@@ -454,6 +454,7 @@ export class SDK implements TrustchainSDK {
     const { streamTree } = await withJwt(jwt => this.fetchTrustchain(jwt, trustchain.rootId));
     await assertCurrentGeneration(streamTree, path);
     invariant(!streamTree.getChild(path), `stream ${path} already exists`);
+    assertNextGeneration(streamTree, path);
     await this.pushMember(streamTree, path, trustchain.rootId, withJwt, withDevice, member);
   }
 
@@ -925,15 +926,31 @@ function isAtOrBelow(path: string, prefix: string): boolean {
 }
 
 // the last component of a stream path is its generation
-function newerGeneration(streamTree: StreamTree, path: string): string | undefined {
+function generationOf(path: string): number {
+  return Number.parseInt(path.slice(path.lastIndexOf("/") + 1), 10);
+}
+
+function generationSiblings(streamTree: StreamTree, path: string) {
   const parent = path.slice(0, path.lastIndexOf("/") + 1);
-  const generation = Number.parseInt(path.slice(parent.length), 10);
-  return Object.keys(streamTree.serialize()).find(other => {
+  return Object.keys(streamTree.serialize()).flatMap(other => {
     const rest = other.slice(parent.length);
-    return (
-      other.startsWith(parent) && /^\d+'$/.test(rest) && Number.parseInt(rest, 10) > generation
-    );
+    return other.startsWith(parent) && /^\d+'$/.test(rest)
+      ? [{ path: other, generation: Number.parseInt(rest, 10) }]
+      : [];
   });
+}
+
+function newerGeneration(streamTree: StreamTree, path: string): string | undefined {
+  const generation = generationOf(path);
+  return generationSiblings(streamTree, path).find(other => other.generation > generation)?.path;
+}
+
+// the backend lists only the latest generation of a stream, so the next one is its successor, or
+// 0' when the stream has none
+function assertNextGeneration(streamTree: StreamTree, path: string): void {
+  const latest = Math.max(-1, ...generationSiblings(streamTree, path).map(s => s.generation));
+  const expected = `${path.slice(0, path.lastIndexOf("/") + 1)}${latest + 1}'`;
+  invariant(path === expected, `stream ${path} must be the next generation, ${expected}`);
 }
 
 async function describeStream(path: string, stream: CommandStream): Promise<TrustchainStream> {

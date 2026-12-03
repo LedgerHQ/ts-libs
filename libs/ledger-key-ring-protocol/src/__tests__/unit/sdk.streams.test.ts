@@ -665,6 +665,48 @@ describe("createStreamWithDevice", () => {
   });
 
   it.each<[string, TrustchainStep[], string, string]>([
+    ["a first generation other than 0'", [share(APP, alice)], `${APP}/7'/5'`, `${APP}/7'/0'`],
+    [
+      "a generation that skips the next one",
+      [share(APP, alice), share(AGENT, agentA)],
+      `${APP}/7'/5'`,
+      `${APP}/7'/1'`,
+    ],
+    [
+      "a generation that skips the next one after a closed generation",
+      [share(APP, alice), share(AGENT, agentA), close(AGENT)],
+      `${APP}/7'/5'`,
+      `${APP}/7'/1'`,
+    ],
+  ])("refuses %s before asking the device", async (_name, steps, path, expected) => {
+    serve(await buildTree(...steps));
+
+    await expect(
+      createSdk().createStreamWithDevice("device", trustchain, path, agentB),
+    ).rejects.toThrow(`stream ${path} must be the next generation, ${expected}`);
+    expect(api.postDerivation).not.toHaveBeenCalled();
+    expect(hw.withHw).not.toHaveBeenCalled();
+  });
+
+  it("creates the next generation while the previous one is still open", async () => {
+    const tree = await buildTree(share(APP, alice), share(AGENT, agentA));
+    serve(tree);
+
+    await createSdk().createStreamWithDevice("device", trustchain, `${APP}/7'/1'`, agentB);
+
+    expect(await postedMembers(tree, `${APP}/7'/1'`)).toEqual([agentB]);
+  });
+
+  it("creates the next generation of a closed stream", async () => {
+    const tree = await buildTree(share(APP, alice), share(AGENT, agentA), close(AGENT));
+    serve(tree);
+
+    await createSdk().createStreamWithDevice("device", trustchain, `${APP}/7'/1'`, agentB);
+
+    expect(await postedMembers(tree, `${APP}/7'/1'`)).toEqual([agentB]);
+  });
+
+  it.each<[string, TrustchainStep[], string, string]>([
     [
       "an application stream replaced by a newer one",
       [share(APP, alice), share(NEXT_APP, alice)],
