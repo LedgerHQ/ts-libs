@@ -13,11 +13,13 @@ import {
   GetOrCreateTrustchainCallbacks,
   TrustchainStream,
   GetStreamsOptions,
+  SignedStreamClose,
 } from "./types";
 import {
   crypto,
   Challenge,
   CommandStream,
+  CommandStreamDecoder,
   CommandStreamEncoder,
   StreamTree,
   Permissions,
@@ -25,6 +27,7 @@ import {
   SoftwareDevice,
   Device,
 } from "@ledgerhq/hw-ledger-key-ring-protocol";
+import { CommandType } from "@ledgerhq/hw-ledger-key-ring-protocol/CommandBlock";
 import getApi from "./api";
 import { log } from "@ledgerhq/logs";
 import {
@@ -541,6 +544,34 @@ export class SDK implements TrustchainSDK {
     return this.hwDeviceProvider.hasOwnJwt();
   }
 
+  async signStreamCloseWithDevice(
+    deviceId: string,
+    trustchain: Trustchain,
+    path: string,
+    callbacks?: TrustchainDeviceCallbacks,
+  ): Promise<SignedStreamClose | undefined> {
+    assertStreamPath(path);
+    this.jwt = undefined;
+    const { withJwt, withDevice } = this.deviceSigner(deviceId, callbacks);
+    const { streamTree } = await withJwt(jwt => this.fetchTrustchain(jwt, trustchain.rootId));
+    const stream = streamTree.getChild(path);
+    if (!stream || (await stream.resolve()).isClosed()) return undefined;
+    return this.signClose(streamTree, path, withDevice);
+  }
+
+  async sendStreamCloseWithDevice(
+    deviceId: string,
+    trustchain: Trustchain,
+    close: SignedStreamClose,
+    callbacks?: TrustchainDeviceCallbacks,
+  ): Promise<void> {
+    assertStreamPath(close.path);
+    invariant(isSingleCloseBlock(close.blocks), "the signed close must be one close block");
+    const { withJwt } = this.deviceSigner(deviceId, callbacks);
+    await withJwt(jwt => this.api.putCommands(jwt, trustchain.rootId, close));
+    await this.refreshJwtAfterClose(deviceId, callbacks);
+  }
+
   invalidateJwt() {
     this.jwt = undefined;
     this.deviceJwtPending = false;
@@ -709,6 +740,19 @@ export class SDK implements TrustchainSDK {
     };
   }
 
+  private async signClose(
+    streamTree: StreamTree,
+    path: string,
+    withDevice: (job: (device: Device) => Promise<StreamTree>) => Promise<StreamTree>,
+  ): Promise<SignedStreamClose> {
+    streamTree = await withDevice(device => streamTree.close(path, device));
+    const child = streamTree.getChild(path);
+    invariant(child, "StreamTree.close failed to create the child stream.");
+    await child.resolve(); // double checks the signatures are correct before sending to the backend
+    const commandStream = CommandStreamEncoder.encode([child.blocks[child.blocks.length - 1]]);
+    return { path, blocks: [crypto.to_hex(commandStream)] };
+  }
+
   private async closeStream(
     streamTree: StreamTree,
     path: string,
@@ -716,16 +760,20 @@ export class SDK implements TrustchainSDK {
     withJwt: WithJwt,
     withDevice: (job: (device: Device) => Promise<StreamTree>) => Promise<StreamTree>,
   ) {
-    streamTree = await withDevice(device => streamTree.close(path, device));
-    const child = streamTree.getChild(path);
-    invariant(child, "StreamTree.close failed to create the child stream.");
-    await child.resolve(); // double checks the signatures are correct before sending to the backend
-    const commandStream = CommandStreamEncoder.encode([child.blocks[child.blocks.length - 1]]);
-    const request = {
-      path,
-      blocks: [crypto.to_hex(commandStream)],
-    };
-    return () => withJwt(jwt => this.api.putCommands(jwt, trustchainId, request));
+    const close = await this.signClose(streamTree, path, withDevice);
+    return () => withJwt(jwt => this.api.putCommands(jwt, trustchainId, close));
+  }
+
+  private async refreshJwtAfterClose(deviceId: string, callbacks?: TrustchainDeviceCallbacks) {
+    // deviceJwt have changed, proactively refresh it; the stream is closed already, so only log a failure
+    try {
+      await this.hwDeviceProvider.refreshJwt(deviceId, callbacks);
+    } catch (e) {
+      // String() keeps a network error's request config, with its bearer JWT, out of the logs
+      log("trustchain", "refreshing the device login after closing a stream failed", {
+        error: String(e),
+      });
+    }
   }
 
   private async closeWithDevice(
@@ -747,15 +795,7 @@ export class SDK implements TrustchainSDK {
       withDevice,
     );
     await sendCloseStreamToAPI();
-    // deviceJwt have changed, proactively refresh it; the stream is closed already, so only log a failure
-    try {
-      await this.hwDeviceProvider.refreshJwt(deviceId, callbacks);
-    } catch (e) {
-      // String() keeps a network error's request config, with its bearer JWT, out of the logs
-      log("trustchain", "refreshing the device login after closing a stream failed", {
-        error: String(e),
-      });
-    }
+    await this.refreshJwtAfterClose(deviceId, callbacks);
     return true;
   }
 }
@@ -805,6 +845,20 @@ function assertStreamPath(path: string): void {
         .every(component => Number.parseInt(component, 10) <= MAX_HARDENED_INDEX),
     `path ${path} must be m/0'/<application>'/<generation>' followed by any number of hardened <object>'/<generation>' pairs`,
   );
+}
+
+function isSingleCloseBlock(blocks: string[]): boolean {
+  if (blocks.length !== 1) return false;
+  try {
+    const decoded = CommandStreamDecoder.decode(crypto.from_hex(blocks[0]));
+    return (
+      decoded.length === 1 &&
+      decoded[0].commands.length === 1 &&
+      decoded[0].commands[0].getType() === CommandType.CloseStream
+    );
+  } catch {
+    return false;
+  }
 }
 
 function parseApplicationPath(path: string): { applicationId: number; generation: number } {

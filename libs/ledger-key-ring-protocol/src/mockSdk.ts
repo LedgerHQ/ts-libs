@@ -2,6 +2,7 @@ import {
   GetOrCreateTrustchainCallbacks,
   JWT,
   MemberCredentials,
+  SignedStreamClose,
   Trustchain,
   TrustchainDeviceCallbacks,
   TrustchainLifecycle,
@@ -361,5 +362,13 @@ export class MockSDK implements TrustchainSDK {
 
   hasOwnDeviceJwt(): boolean {
     return false;
+  }
+
+  signStreamCloseWithDevice(): Promise<SignedStreamClose | undefined> {
+    return Promise.reject(new Error("signStreamCloseWithDevice is not mocked"));
+  }
+
+  sendStreamCloseWithDevice(): Promise<void> {
+    return Promise.reject(new Error("sendStreamCloseWithDevice is not mocked"));
   }
 }

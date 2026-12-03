@@ -3,6 +3,7 @@ import { DefaultBodyType, http, HttpResponse, PathParams, StrictRequest } from "
 import { setupServer } from "msw/node";
 import {
   CommandStreamDecoder,
+  CommandStreamEncoder,
   crypto,
   DerivationPath,
   Permissions,
@@ -67,6 +68,7 @@ const hw = {
 } satisfies Partial<HWDeviceProvider>;
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
 beforeEach(() => {
@@ -1141,3 +1143,121 @@ function commandTypes(block: string): CommandType[] {
     decoded.commands.map(command => command.getType()),
   );
 }
+
+describe("signStreamCloseWithDevice and sendStreamCloseWithDevice", () => {
+  it("signs the close of an open stream without sending it", async () => {
+    serve(await buildTree(share(APP, alice), share(SUBTREE, agentA)));
+
+    const signed = await createSdk().signStreamCloseWithDevice("device", trustchain, SUBTREE);
+
+    expect(signed).toEqual({ path: SUBTREE, blocks: [expect.any(String)] });
+    expect(commandTypes(signed!.blocks[0])).toEqual([CommandType.CloseStream]);
+    expect(hw.withHw).toHaveBeenCalledTimes(1);
+    expect(api.putCommands).not.toHaveBeenCalled();
+    expect(hw.refreshJwt).not.toHaveBeenCalled();
+  });
+
+  it("sends the signed close after the next generation replaced the stream", async () => {
+    serve(await buildTree(share(APP, alice), share(AGENT, agentA)));
+    const signed = await createSdk().signStreamCloseWithDevice("device", trustchain, AGENT);
+    // the backend lists only the latest generation of the stream
+    serve(await buildTree(share(APP, alice), share(`${APP}/7'/1'`, agentB)));
+    hw.withHw.mockClear();
+
+    await expect(createSdk().closeStreamWithDevice("device", trustchain, AGENT)).resolves.toBe(
+      false,
+    );
+    await createSdk().sendStreamCloseWithDevice("device", trustchain, signed!);
+
+    expect(await requestBodies(api.putCommands)).toEqual([signed]);
+    expect(hw.withHw).not.toHaveBeenCalled();
+    expect(hw.refreshJwt).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes the callbacks to the device", async () => {
+    serve(await buildTree(share(APP, alice), share(SUBTREE, agentA)));
+    const callbacks = { onStartRequestUserInteraction: jest.fn() };
+
+    await createSdk().signStreamCloseWithDevice("device", trustchain, SUBTREE, callbacks);
+
+    expect(hw.withHw).toHaveBeenCalledWith("device", expect.any(Function), callbacks);
+  });
+
+  it.each([
+    ["already closed", [share(APP, alice), share(SUBTREE, agentA), close(SUBTREE)]],
+    ["missing", [share(APP, alice)]],
+  ])("signs nothing when the stream is %s", async (_name, steps) => {
+    serve(await buildTree(...steps));
+
+    await expect(
+      createSdk().signStreamCloseWithDevice("device", trustchain, SUBTREE),
+    ).resolves.toBeUndefined();
+
+    expect(hw.withHw).not.toHaveBeenCalled();
+  });
+
+  it("rejects a signed close that is not one close block before any request", async () => {
+    const appStream = (await buildTree(share(APP, alice), share(APP, agentA))).getChild(APP)!;
+    const blockHex = (index: number) =>
+      crypto.to_hex(CommandStreamEncoder.encode([appStream.blocks[index]]));
+    serve(await buildTree(share(APP, alice), share(SUBTREE, agentA)));
+    const closeHex = (await createSdk().signStreamCloseWithDevice("device", trustchain, SUBTREE))!
+      .blocks[0];
+    hw.withJwt.mockClear();
+    const sdk = createSdk();
+
+    for (const blocks of [
+      [closeHex, closeHex],
+      [],
+      ["not hex"],
+      ["abc"],
+      ["00"],
+      [blockHex(0)],
+      [blockHex(1)],
+      ["00", "00"],
+    ]) {
+      await expect(
+        sdk.sendStreamCloseWithDevice("device", trustchain, { path: SUBTREE, blocks }),
+      ).rejects.toThrow("the signed close must be one close block");
+    }
+    expect(hw.withJwt).not.toHaveBeenCalled();
+  });
+
+  it("signs nothing for a generation replaced by a newer one", async () => {
+    serve(await buildTree(share(APP, alice), share(`${APP}/7'/1'`, agentB)));
+
+    await expect(
+      createSdk().signStreamCloseWithDevice("device", trustchain, AGENT),
+    ).resolves.toBeUndefined();
+
+    expect(hw.withHw).not.toHaveBeenCalled();
+  });
+
+  it("does not refresh the device login when the backend refuses the close", async () => {
+    serve(await buildTree(share(APP, alice), share(SUBTREE, agentA)));
+    const signed = await createSdk().signStreamCloseWithDevice("device", trustchain, SUBTREE);
+    server.use(
+      http.put("*/v1/trustchain/ROOTID/commands", () =>
+        HttpResponse.json({ message: "refused" }, { status: 400 }),
+      ),
+    );
+
+    await expect(
+      createSdk().sendStreamCloseWithDevice("device", trustchain, signed!),
+    ).rejects.toThrow("refused");
+
+    expect(hw.refreshJwt).not.toHaveBeenCalled();
+  });
+
+  it.each(["m/0'/18'", "m/0'/18'/0'/7'"])("rejects the path %s", async path => {
+    const message = `path ${path} must be m/0'/<application>'/<generation>'`;
+
+    await expect(createSdk().signStreamCloseWithDevice("device", trustchain, path)).rejects.toThrow(
+      message,
+    );
+    await expect(
+      createSdk().sendStreamCloseWithDevice("device", trustchain, { path, blocks: ["00"] }),
+    ).rejects.toThrow(message);
+    expect(hw.withJwt).not.toHaveBeenCalled();
+  });
+});

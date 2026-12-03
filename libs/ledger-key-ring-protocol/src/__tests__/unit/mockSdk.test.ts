@@ -239,6 +239,8 @@ describe("MockSDK", () => {
     "prepareApplicationStreamRotationWithDevice",
     "closeApplicationStreamWithDevice",
     "closeStreamWithDevice",
+    "signStreamCloseWithDevice",
+    "sendStreamCloseWithDevice",
   ] as const)("rejects %s, which it does not mock", async method => {
     await expect(sdk[method]()).rejects.toThrow(`${method} is not mocked`);
   });
