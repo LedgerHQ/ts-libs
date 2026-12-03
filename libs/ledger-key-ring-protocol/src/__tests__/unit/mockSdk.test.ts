@@ -276,6 +276,66 @@ describe("MockSDK", () => {
       await owner.destroyTrustchain(trustchain, ownerCredentials);
     });
 
+    it("ignores the case of the ids, as the real SDK", async () => {
+      const { owner, ownerCredentials, trustchain, bob } = await setupWithBob();
+      await expect(
+        owner.removeMember("", trustchain, ownerCredentials, {
+          id: ownerCredentials.pubkey.toUpperCase(),
+          name: "owner",
+          permissions: Permissions.OWNER,
+        }),
+      ).rejects.toThrow("cannot remove self");
+
+      const rotated = await owner.removeMember("", trustchain, ownerCredentials, {
+        ...bob,
+        id: bob.id.toUpperCase(),
+      });
+
+      const members = await owner.getMembers(rotated, ownerCredentials);
+      expect(members.map(m => m.id)).toEqual([ownerCredentials.pubkey]);
+      await owner.destroyTrustchain(trustchain, ownerCredentials);
+    });
+
+    it("accepts a caller whose public key is given in uppercase, as the real SDK", async () => {
+      const { owner, ownerCredentials, trustchain, bob } = await setupWithBob();
+
+      const rotated = await owner.removeMember(
+        "",
+        trustchain,
+        { ...ownerCredentials, pubkey: ownerCredentials.pubkey.toUpperCase() },
+        bob,
+      );
+
+      const members = await owner.getMembers(rotated, ownerCredentials);
+      expect(members.map(m => m.id)).toEqual([ownerCredentials.pubkey]);
+      await owner.destroyTrustchain(trustchain, ownerCredentials);
+    });
+
+    it("refuses a caller without the OWNER permissions, as the real SDK", async () => {
+      const owner = makeSdk("owner");
+      const ownerCredentials = await owner.initMemberCredentials();
+      const { trustchain } = await owner.getOrCreateTrustchain("", ownerCredentials);
+      const reader = makeSdk("reader");
+      const readerCredentials = await reader.initMemberCredentials();
+      await owner.addMember(trustchain, ownerCredentials, {
+        id: readerCredentials.pubkey,
+        name: "reader",
+        permissions: Permissions.KEY_READER | Permissions.KEY_CREATOR,
+      });
+      const ownerMember = {
+        id: ownerCredentials.pubkey,
+        name: "owner",
+        permissions: Permissions.OWNER,
+      };
+
+      await expect(
+        reader.removeMember("", trustchain, readerCredentials, ownerMember),
+      ).rejects.toThrow("removeMember needs a caller with the OWNER permissions.");
+      const members = await owner.getMembers(trustchain, ownerCredentials);
+      expect(members.map(m => m.id)).toEqual([ownerCredentials.pubkey, readerCredentials.pubkey]);
+      await owner.destroyTrustchain(trustchain, ownerCredentials);
+    });
+
     it("rotates the application, drops the member and runs the lifecycle hooks", async () => {
       const afterRotation = jest.fn().mockResolvedValue(undefined);
       const onTrustchainRotation = jest.fn().mockResolvedValue(afterRotation);
