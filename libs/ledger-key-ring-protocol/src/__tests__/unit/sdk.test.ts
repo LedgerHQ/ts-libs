@@ -133,6 +133,46 @@ describe("Trustchain SDK", () => {
     expect(HWDeviceProviderMethodsMocks.withHw).toHaveBeenCalledTimes(2);
   });
 
+  describe("with the caller's public key in uppercase", () => {
+    const trustchain = {
+      applicationPath: "m/0'/16'/0'",
+      rootId: "ROOTID",
+      walletSyncEncryptionKey: "",
+    };
+
+    it("returns restored, not updated, in getOrCreateTrustchain", async () => {
+      const tree = await aliceTree();
+      apiMocks.getTrustchainsMock.mockReturnValue({ ROOTID: tree.serialize() });
+      apiMocks.getTrustchainByIdMock.mockReturnValue(tree.serialize());
+      HWDeviceProviderMethodsMocks.withJwt.mockImplementation(async (_deviceId, job) =>
+        job({ accessToken: "ACCESS TOKEN" }),
+      );
+
+      const sdk = new SDK(sdkContext, hwDeviceProviderMock);
+      const { type, trustchain: restored } = await sdk.getOrCreateTrustchain("", uppercaseAlice());
+
+      expect(type).toBe(TrustchainResultType.restored);
+      expect(restored.applicationPath).toBe("m/0'/16'/0'");
+      expect(HWDeviceProviderMethodsMocks.withHw).not.toHaveBeenCalled();
+      expect(apiMocks.putCommands).not.toHaveBeenCalled();
+    });
+
+    it("lists the members in getMembers", async () => {
+      const tree = await aliceTree();
+      apiMocks.getTrustchainByIdMock.mockReturnValue(tree.serialize());
+      apiMocks.getChalenge.mockReturnValue({ json: {}, tlv: MOCK_DATA.challengeTlv });
+      apiMocks.postAuthenticate.mockReturnValue({
+        accessToken: "BACKEND JWT",
+        permissions: { ROOTID: { "m/0'/16'/0'": ["owner"] } },
+      });
+
+      const sdk = new SDK(sdkContext, hwDeviceProviderMock);
+      const members = await sdk.getMembers(trustchain, uppercaseAlice());
+
+      expect(members.map(m => m.id)).toEqual([MOCK_DATA.members.alice.pubkey]);
+    });
+  });
+
   it("should remove a member from the Trustchain", async () => {
     const { alice, bob, charlie } = MOCK_DATA.members;
 
@@ -483,6 +523,17 @@ const MOCK_DATA = {
 
 function createTrustChain(device: Device): Promise<StreamTree> {
   return StreamTree.createNewTree(device);
+}
+
+function uppercaseAlice(): MemberCredentials {
+  const { alice } = MOCK_DATA.members;
+  return { ...alice, pubkey: alice.pubkey.toUpperCase() };
+}
+
+async function aliceTree(): Promise<StreamTree> {
+  const { alice } = MOCK_DATA.members;
+  const device = new SoftwareDevice(convertLiveCredentialsToKeyPair(alice));
+  return createTrustChain(device).then(addMember(device, "m/0'/16'/0'", "alice"));
 }
 
 function addMember(

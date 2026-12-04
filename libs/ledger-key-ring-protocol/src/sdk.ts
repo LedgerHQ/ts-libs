@@ -192,8 +192,8 @@ export class SDK implements TrustchainSDK {
 
     let shouldShare = true;
     if (resolved) {
-      const members = resolved.getMembers();
-      shouldShare = !members.some(m => crypto.to_hex(m) === memberCredentials.pubkey); // not already a member
+      const caller = memberCredentials.pubkey.toLowerCase();
+      shouldShare = !resolved.getMembers().some(m => crypto.to_hex(m) === caller); // not already a member
     }
     if (shouldShare) {
       if (type === TrustchainResultType.restored) type = TrustchainResultType.updated;
@@ -250,7 +250,7 @@ export class SDK implements TrustchainSDK {
       this.fetchTrustchainAndResolve(jwt, trustchain.rootId, this.context.applicationId),
     );
     const members = resolved.getMembersData();
-    if (!members.some(m => m.id === memberCredentials.pubkey)) {
+    if (!members.some(m => sameMemberId(m, memberCredentials.pubkey))) {
       throw new TrustchainEjected("Not a member of trustchain");
     }
     return members;
