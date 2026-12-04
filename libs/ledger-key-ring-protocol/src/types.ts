@@ -213,7 +213,10 @@ export interface TrustchainSDK {
   ): Promise<TrustchainMember[]>;
 
   /**
-   * remove a member from the application trustchain
+   * remove a member from the application trustchain: the application is rotated to a new stream
+   * where the caller is added back as OWNER. The caller must be an OWNER of the current one,
+   * otherwise it is refused before the stream is closed. Ids are compared ignoring case. Rejects
+   * with TrustchainEjected when the caller is not a member.
    */
   removeMember(
     deviceId: string,

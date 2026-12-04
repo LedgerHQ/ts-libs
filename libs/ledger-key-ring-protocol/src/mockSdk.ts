@@ -16,7 +16,7 @@ import {
 import { Permissions } from "@ledgerhq/hw-ledger-key-ring-protocol";
 import { TrustchainEjected } from "./errors";
 import getApi from "./api";
-import { assertPermissions } from "./permissions";
+import { assertPermissions, samePermissions } from "./permissions";
 
 const mockedLiveCredentialsPrivateKey = "mock-private-key";
 const ROOT_ID = "mock-root-id";
@@ -171,12 +171,13 @@ export class MockSDK implements TrustchainSDK {
   private getActiveContext(
     trustchain: Trustchain,
     memberCredentials: MemberCredentials,
+    isCaller: (id: string) => boolean = id => id === memberCredentials.pubkey,
   ): { root: MockRoot; app: MockAppState } {
     assertTrustchain(trustchain);
     assertLiveCredentials(memberCredentials);
     const root = roots.get(trustchain.rootId);
     const app = root?.apps.get(this.context.applicationId);
-    if (!root || !app || app.closed || !app.members.some(m => m.id === memberCredentials.pubkey)) {
+    if (!root || !app || app.closed || !app.members.some(m => isCaller(m.id))) {
       throw new TrustchainEjected();
     }
     return { root, app };
@@ -212,9 +213,11 @@ export class MockSDK implements TrustchainSDK {
     callbacks?: TrustchainDeviceCallbacks,
   ): Promise<Trustchain> {
     this.invalidateJwt();
-    const { app } = this.getActiveContext(trustchain, memberCredentials);
+    const isCaller = (id: string) => id.toLowerCase() === memberCredentials.pubkey.toLowerCase();
+    const { app } = this.getActiveContext(trustchain, memberCredentials, isCaller);
     const applicationId = this.context.applicationId;
-    if (member.id === memberCredentials.pubkey) {
+    const sameId = (id: string) => id.toLowerCase() === member.id.toLowerCase();
+    if (sameId(memberCredentials.pubkey)) {
       throw new Error("cannot remove self");
     }
     const afterRotation = await this.lifecyle?.onTrustchainRotation(
@@ -222,6 +225,10 @@ export class MockSDK implements TrustchainSDK {
       trustchain,
       memberCredentials,
     );
+    const me = app.members.find(m => isCaller(m.id));
+    if (!me || !samePermissions(me.permissions, Permissions.OWNER)) {
+      throw new Error("removeMember needs a caller with the OWNER permissions.");
+    }
 
     if (!this.deviceJwtAcquired) {
       callbacks?.onStartRequestUserInteraction?.();
@@ -238,7 +245,7 @@ export class MockSDK implements TrustchainSDK {
     callbacks?.onEndRequestUserInteraction?.();
 
     // rotate the application: bump the index and drop the removed member
-    app.members = app.members.filter(m => m.id !== member.id);
+    app.members = app.members.filter(m => !sameId(m.id));
     app.index += 1;
     const newTrustchain = buildTrustchain(trustchain.rootId, applicationId, app);
 

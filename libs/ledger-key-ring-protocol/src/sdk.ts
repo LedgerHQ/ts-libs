@@ -271,7 +271,7 @@ export class SDK implements TrustchainSDK {
 
     // invariant because the sdk does not support this case, and the UI should not allows it.
     invariant(
-      memberCredentials.pubkey !== member.id,
+      !sameMemberId(member, memberCredentials.pubkey),
       "removeMember must not be used to remove the current member.",
     );
 
@@ -288,9 +288,17 @@ export class SDK implements TrustchainSDK {
       this.fetchTrustchainAndResolve(jwt, trustchainId, applicationId),
     );
     const members = resolved.getMembersData();
-    const withoutMember = members.filter(m => m.id !== member.id);
+    const me = members.find(m => sameMemberId(m, memberCredentials.pubkey));
+    if (!me) {
+      throw new TrustchainEjected("Not a member of trustchain");
+    }
+    invariant(
+      samePermissions(me.permissions, Permissions.OWNER),
+      "removeMember needs a caller with the OWNER permissions.",
+    );
+    const withoutMember = members.filter(m => !sameMemberId(m, member.id));
     invariant(withoutMember.length < members.length, "member not found"); // invariant because the UI should not allow this case.
-    const withoutMemberOrMe = withoutMember.filter(m => m.id !== memberCredentials.pubkey);
+    const withoutMemberOrMe = withoutMember.filter(m => m !== me);
     const softwareDevice = getSoftwareDevice(memberCredentials);
 
     const newPath = streamTree.getApplicationRootPath(applicationId, 1);
