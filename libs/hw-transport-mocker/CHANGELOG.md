@@ -1,5 +1,12 @@
 # @ledgerhq/hw-transport-mocker
 
+## 6.36.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @ledgerhq/hw-transport@6.37.1
+
 ## 6.36.0
 
 ### Minor Changes
