@@ -1,7 +1,12 @@
 import { Permissions } from "@ledgerhq/hw-ledger-key-ring-protocol";
 import { TrustchainEjected } from "../../errors";
 import { MockSDK } from "../../mockSdk";
-import { TrustchainResultType, type Trustchain, type TrustchainSDKContext } from "../../types";
+import {
+  TrustchainResultType,
+  type MemberCredentials,
+  type Trustchain,
+  type TrustchainSDKContext,
+} from "../../types";
 
 const makeSdk = (
   name: string,
@@ -11,6 +16,11 @@ const makeSdk = (
   const context: TrustchainSDKContext = { applicationId, name, apiBaseUrl: "https://api.test" };
   return new MockSDK(context, lifecycle);
 };
+
+const inUppercase = (credentials: MemberCredentials): MemberCredentials => ({
+  ...credentials,
+  pubkey: credentials.pubkey.toUpperCase(),
+});
 
 const setupWithBob = async (lifecycle?: ConstructorParameters<typeof MockSDK>[1]) => {
   const owner = makeSdk("owner", 16, lifecycle);
@@ -263,6 +273,41 @@ describe("MockSDK", () => {
     await expect(sdk.restoreTrustchain(trustchain, credentials)).rejects.toBeInstanceOf(
       TrustchainEjected,
     );
+  });
+
+  describe("accepts the caller's public key in uppercase, like the real SDK", () => {
+    it("restores in getOrCreateTrustchain without adding the caller again", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      const again = await sdk.getOrCreateTrustchain("", inUppercase(credentials));
+
+      expect(again.type).toBe(TrustchainResultType.restored);
+      expect(await sdk.getMembers(trustchain, credentials)).toHaveLength(1);
+    });
+
+    it("lists the members in getMembers", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      const members = await sdk.getMembers(trustchain, inUppercase(credentials));
+
+      expect(members.map(m => m.id)).toEqual([credentials.pubkey]);
+    });
+
+    it("restores in restoreTrustchain", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      await expect(sdk.restoreTrustchain(trustchain, inUppercase(credentials))).resolves.toEqual(
+        trustchain,
+      );
+    });
+
+    it("destroys in destroyApplication", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      await expect(sdk.destroyApplication(trustchain, inUppercase(credentials))).resolves.toEqual({
+        trustchainDestroyed: true,
+      });
+    });
   });
 
   describe("removeMember", () => {

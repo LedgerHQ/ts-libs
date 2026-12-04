@@ -33,6 +33,10 @@ function assertLiveCredentials(memberCredentials: MemberCredentials) {
   }
 }
 
+function sameKey(a: string, b: string): boolean {
+  return a.toLowerCase() === b.toLowerCase();
+}
+
 const mockedLiveJWT = {
   accessToken: "mock-live-jwt",
   permissions: {},
@@ -146,7 +150,7 @@ export class MockSDK implements TrustchainSDK {
     }
 
     // add itself if not yet here
-    if (!app.members.some(m => m.id === memberCredentials.pubkey)) {
+    if (!app.members.some(m => sameKey(m.id, memberCredentials.pubkey))) {
       if (type === TrustchainResultType.restored) type = TrustchainResultType.updated;
       callbacks?.onStartRequestUserInteraction?.();
       // simulate device add interaction
@@ -171,13 +175,17 @@ export class MockSDK implements TrustchainSDK {
   private getActiveContext(
     trustchain: Trustchain,
     memberCredentials: MemberCredentials,
-    isCaller: (id: string) => boolean = id => id === memberCredentials.pubkey,
   ): { root: MockRoot; app: MockAppState } {
     assertTrustchain(trustchain);
     assertLiveCredentials(memberCredentials);
     const root = roots.get(trustchain.rootId);
     const app = root?.apps.get(this.context.applicationId);
-    if (!root || !app || app.closed || !app.members.some(m => isCaller(m.id))) {
+    if (
+      !root ||
+      !app ||
+      app.closed ||
+      !app.members.some(m => sameKey(m.id, memberCredentials.pubkey))
+    ) {
       throw new TrustchainEjected();
     }
     return { root, app };
@@ -199,7 +207,7 @@ export class MockSDK implements TrustchainSDK {
     assertLiveCredentials(memberCredentials);
     // a closed application still exposes its members (matching the real SDK); only a removed member is ejected
     const app = roots.get(trustchain.rootId)?.apps.get(this.context.applicationId);
-    if (!app?.members.some(m => m.id === memberCredentials.pubkey)) {
+    if (!app?.members.some(m => sameKey(m.id, memberCredentials.pubkey))) {
       throw new TrustchainEjected();
     }
     return [...app.members];
@@ -213,10 +221,9 @@ export class MockSDK implements TrustchainSDK {
     callbacks?: TrustchainDeviceCallbacks,
   ): Promise<Trustchain> {
     this.invalidateJwt();
-    const isCaller = (id: string) => id.toLowerCase() === memberCredentials.pubkey.toLowerCase();
-    const { app } = this.getActiveContext(trustchain, memberCredentials, isCaller);
+    const { app } = this.getActiveContext(trustchain, memberCredentials);
     const applicationId = this.context.applicationId;
-    const sameId = (id: string) => id.toLowerCase() === member.id.toLowerCase();
+    const sameId = (id: string) => sameKey(id, member.id);
     if (sameId(memberCredentials.pubkey)) {
       throw new Error("cannot remove self");
     }
@@ -225,7 +232,7 @@ export class MockSDK implements TrustchainSDK {
       trustchain,
       memberCredentials,
     );
-    const me = app.members.find(m => isCaller(m.id));
+    const me = app.members.find(m => sameKey(m.id, memberCredentials.pubkey));
     if (!me || !samePermissions(me.permissions, Permissions.OWNER)) {
       throw new Error("removeMember needs a caller with the OWNER permissions.");
     }
@@ -274,7 +281,7 @@ export class MockSDK implements TrustchainSDK {
     const applicationId = this.context.applicationId;
     const root = roots.get(trustchain.rootId);
     const app = root?.apps.get(applicationId);
-    if (!root || !app?.members.some(m => m.id === memberCredentials.pubkey)) {
+    if (!root || !app?.members.some(m => sameKey(m.id, memberCredentials.pubkey))) {
       throw new TrustchainEjected();
     }
     if (app.closed) {
@@ -313,7 +320,7 @@ export class MockSDK implements TrustchainSDK {
     if (app.closed) {
       throw new TrustchainEjected(`application stream ${path} is closed`);
     }
-    const current = app.members.find(m => m.id.toLowerCase() === member.id.toLowerCase());
+    const current = app.members.find(m => sameKey(m.id, member.id));
     if (!current) app.members.push({ ...member, permissions: member.permissions >>> 0 });
   }
 
