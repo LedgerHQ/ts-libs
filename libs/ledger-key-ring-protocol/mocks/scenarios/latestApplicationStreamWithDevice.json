@@ -1,0 +1,575 @@
+{
+  "apdus": "=> e0050000c40101070201001210e253227016c584cbfae9258bc29a0f9e14010115483046022100b7b509483bd266c668fc42f873cd12fce0460256a9ed292a132749bbbf6d57a4022100b3354b85eef9e16468120e5812b67035dbaccb62c2ae79c86ed77b6a246428ac16046b099c9e202b7472757374636861696e2d6261636b656e642e6170692e6177732e7374672e6c64672d746563682e636f6d320121332103cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2600401000000\n<= 00210121036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832473045022100c73630f456ad4f82c987f892cf719384de1c8d8ef4cd85aec49d06c2643edeb202206ecc9712df07df3891e749ad5730dd67f01d7b4d428dc8191f2f12a56c38e9e9000021012103cce710b4ace62a3597e5b9853463b6bbc45a7d198bf7b698dd885c4fedf98f9d46304402207e32ba205d2a782a9b9e40882d40219f47ba0b28dfdf701b8aeca5a4500e96a202205e96bab5c7eb6f56c5773dca6c171021c71ec677cd2016404d52a956e0d8cde99000\n=> e0060000210387a7d48c49cf360872dc24e0e121df746f7984df8415a050053aec37e0e4ae1d\n<= 9000\n=> e00700004b010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621030000000000000000000000000000000000000000000000000000000000000000010101\n<= 0010e1db15341ccca3ea5b1d0dc5fa4878dc8131a80e5a135189451c4564f1c820203983816a920063f209b996731be820eaa35e4d4d956b4d2186a5a06427b6d4c4cb4bdb9000\n=> e0070100a210a005000102000006210000000000000000000000000000000000000000000000000000000000000000000510000000000000000000000000000000000540000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000621000000000000000000000000000000000000000000000000000000000000000000\n<= 0010caa4aabef233a7cb0704cc54d8b49fb9826094c0291dd10a3ea78c5909f7ebf8c0d628cb5e01ed02e19170b66d9b2da88b770bf67995eb9636d0044eec92f2c0a705bf91b825517254fa5e9aa1437290a52ebf0a8699d448b3aef234646f5a506cfe92bdc3e2c8601bb9a1ebf257b031018b0321030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a50410c5a8d0870a3ad78bddff8160fd167bd9052102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48649000\n=> e007020000\n<= 46304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e90102fd4cda0f5a1499c56340b6fb3007ef7c73202246980b5037b377f9f4cca62c7e9000\n=> e0060000210309c023b8c52dc42a7a986bf204e9ced6e5fc1a0d5b59b2f9b808122543113c90\n<= 9000\n=> e00800004b010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832010101\n<= 9000\n=> e0080101b210b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a5\n<= 9000\n=> e0080200480346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\n<= 9000\n=> e00700004b010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621030000000000000000000000000000000000000000000000000000000000000000010103\n<= 0010e7510e3b120056826d506bf16bf667a48131cd4c53275ed187e951652fd669676daa8224f818056c0cb3636797043a0934785fa894f5d52cb55b4e3903438edde7ba259000\n=> e0070100181516050c8000000080000010800000000600050005000600\n<= 001059ce0fb818e9cef8980d3bff785cdd608260b51808002235df660bd4613bcea84921cf11016243db8e7f5955f1d677349efb170b72aca3d3edda29de48fb1061c155e0b36ca1bcbd7f30b09e1037bd5c9ccab61cf6a3853b87a6b4b43cce021f67366c70e3a566b978935dd36afacb92e90a032102bcffed6f6c9a2c0826e1b6059433846f1a341f0c9cfd835eb6a837f62d849fb80410adeb9bbfebf1425842ad49ada3b051fd0521038b0266ea375273afc898c4dacf4ccda34d4b4e4ae77675457ef511184429120c9000\n=> e00701003f113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff\n<= 001086aec016243e451d241486f0af2b3bb5864415ed51836216041b475ce7f8b092074d511b7e7462024dc43ec78986bc8e7f3397583f6e0ad5c5acd466a61b4ab5a058eb08706151137da930ea7ff719cdd22a35ea310e9000\n=> e00701002b1229050005000621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80600\n<= 00108d10da41bb4c437254384cdae70cf00b8260d9411912289cdd584a0cde21de2d80c26f08a11ab927143867569d38ff3276b7fa707ee7dece237da7e667dae1d7579237fa26430a6d0b50b9e84f12995dbe4f5d6745d59047987b054664c88febae30e5d14b27ce9b60e3020b403fd028ae6f0321032ec941e18839fb3e14c9ce8391fe249ce0fae265ebb802f28167f5ce923adb5704104a35286e49ae5ef9d999aed6fa01a98786203e5cff29e53f2398397c3f241209882de0a7ba8a6ee495a0dbaad1eadd2c06609000\n=> e007020000\n<= 473045022100e197f9c811f84b722987c205b4a7c85ed9feb6b65590c799092a7b2d507a9eb2022013ef10551a9d4d2775a46eb983441b4950a306768216bc244982190067b364b6010339cc6b31ef154b8fd010937c2c7d4a20d4a77e63c7c95838588bcaa8813ccd1f9000\n=> e00600002102cdfed58b9a9cbb251bfe2b01f986d5eb89cd0ddbc452c708f357b3dd99095cba\n<= 9000\n=> e00800004b010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832010101\n<= 9000\n=> e0080101b210b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a5\n<= 9000\n=> e0080200480346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\n<= 9000\n=> e00700004b010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621030000000000000000000000000000000000000000000000000000000000000000010103\n<= 00106aeaddd9de0801a451057f09ecb66f9a813135a8bd47fae62d97c05b97b007e7f1ca222b87aa35da7b105449e234645cce5aacbfbfc0796c42a08064b391cffd0701579000\n=> e0070100181516050c8000000080000010800000010600050005000600\n<= 00101d984b50f2084a9378a54c3159c04bc38260ba9cee75ab575d50c5db664a062be5a88ce2ca5e0eccdc6d317f5a7c15a472b2d43922265e69f4e4315af456de4371564fe910cc5848cf01fd785f1f7c7d917852bc62683b9e39f105c7926eb46bb4c83774c8ac32a2a05976d55543618b696d032102adc55cfdaf5fab58511a0aabf4305868545043cfe35ffb0dc5da36be351f0b900410ab299d89319e2e82a3ad8b8f63fb29800521026723866f582172b5cd721b6d535adbcbb49bcf43adfeee4780708ce36a9ccc099000\n=> e00701003f113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff\n<= 0010b62c2603052b7d4b64d27aba402f7f108644aee8d1ce4ff4fa3ac8eb989aed2a5e0061bf1fbdb936a48874c0d8de65ec5b04dd4fb4cbfb1c8869cd53e64a4bc115a0d7845396e8a9ff1f65969d150cfac401a40015bb9000\n=> e00701002b1229050005000621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80600\n<= 0010b9229468c4f5fc47a659f65c851c5f8a82605504749cddee00c8b5611cde4682c2eb6464f61e2ae8e1cd809738471952c8dc8cd50c291716c460631aa07804fbbb4730c54ce0dc7a69ff5a637230c038263ecab7d2ebe9ad9fa17ff04e79fe4d75e161fcfa7b8fb1953aae4cb242bb5eb0d60321032d71d410c34d2a69ae10a76ca162fb99ca005e6b605899c3976a65709645988a041047ddd5abaf4f66ef7fe5ffb5fb82a9b586209c4139575903854e0435a02e7ff704a5c3e161f7b1622ab641335d59a9287b769000\n=> e007020000\n<= 463044022020c2975a0e6d3d1fdceecd268bdf0b26310f015e07ab13f7bab2d0776bb965b302206a923c25607755cdb75380559f2e9ba2062ad9cba221e8f152b0b25c7dce7adb01020f40e32021ab3ef1ea99c6c15e7539e22628ed5b3b0e73af595fffcef6508c249000\n=> e0050000c401010702010012104b86f3b8827f79b0647b0f7360bfe55f14010115483046022100e16f45e265bd536f86565b07e0e51bf7f2727360caa0e26771c101479ed62c27022100d5f8f241c1fc9030cdecbe7526065c65a9c8c2819a06da479571c89a4514639a16046b099ca4202b7472757374636861696e2d6261636b656e642e6170692e6177732e7374672e6c64672d746563682e636f6d320121332103cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2600401000000\n<= 00210121036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832473045022100f62de190296a090626be6559552befb28b4ba9570b27daddf0f584e414901d7e022010cd2277bd13a26aa7d3d58bcec11453e32e8c1f2f4205c22b9bf06982c76102000021012103cce710b4ace62a3597e5b9853463b6bbc45a7d198bf7b698dd885c4fedf98f9d473045022100ccecb17c643a223756328fe4d776bd5aa3768280a1a39a7d36faf8f462ce4821022019c4d6d0b8568d7aa6a60269037be069ea634daf0a479f3f474b4040775263399000\n=> e00600002102fb4bd895a8a629cee7ac5d5f9c6f53a7408050b35f353a7eaa1b6c5af9449515\n<= 9000\n=> e00800004b010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832010101\n<= 9000\n=> e0080101b210b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a5\n<= 9000\n=> e0080200480346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\n<= 9000\n=> e00800004b010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832010103\n<= 9000\n=> e0080101ba15b8050c8000000080000010800000010621026723866f582172b5cd721b6d535adbcbb49bcf43adfeee4780708ce36a9ccc090510ab299d89319e2e82a3ad8b8f63fb298005501f04adec483beaf2be2a02ec2f9efed56bc4182e1ade71bd5e15f338bf92acb1dd12b8e9034fc018446203dd07f1aca070bbd76c2b2f9e20a0243de5755b6b652d85b79728bb3e9ba2266159568e8915062102adc55cfdaf5fab58511a0aabf4305868545043cfe35ffb0dc5da36be351f0b90\n<= 9000\n=> e00801013f113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff\n<= 0010b53833dd5d38c47ddaca6ba4642bebcc86443db1059390c3611d8f90cb5ef1db4169edf3dda72d28158b6be6134716dd7fa5bee6b2bef0f90961d95b19c8de0dd09476ff879986c350daea5aaff59f73e7c183b123209000\n=> e0080101ac12aa051047ddd5abaf4f66ef7fe5ffb5fb82a9b505508e9898602ba2e369ceb14345c2f76ffb6b1ebac4b3af6618af9ecb35b344226e0d056c44e5d35997dbad1b7f41230d2c98980c92950db811b9c194bccbef4f06ea081b761c0254d5c1c2d9a3123bc1330621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80621032d71d410c34d2a69ae10a76ca162fb99ca005e6b605899c3976a65709645988a\n<= 00103cf5ed7a28023d5e478374fcbba7d9188644b2ae6ba457ee2b710fcb082267e43d5fb67ddf4bfc7bca9c3d1d6df6511f159cf8637213a137a86b29225f2ae4d85cfb3389f9820f575fc8c4797e977ab2e1e0401b966e9000\n=> e00802004803463044022020c2975a0e6d3d1fdceecd268bdf0b26310f015e07ab13f7bab2d0776bb965b302206a923c25607755cdb75380559f2e9ba2062ad9cba221e8f152b0b25c7dce7adb\n<= 9000\n=> e00700004b0101010220b0e1e343bd0d5f80bc5bd81aae668e3e9d9f07a48613ec646c68e0df5a48e7420621030000000000000000000000000000000000000000000000000000000000000000010102\n<= 0010cde52953fa29a5ef485218012f7f117a813178ede69480be256469bee1e601ff0a7a07f0aff0647164177a931fd1d89a78bf6dcd07d51045da94cff54a846be96b95ff9000\n=> e007010032113004054167656e7406210335ee17525b323d982878d8655ee2a77aea13a2dbd4be0127f3bce7558b3edc890104fffffffb\n<= 0010e6b93d0f3dbfb6a02e70bf7942e40e0f86440b8cda8fe7a1fb2f21a7c3d25a476a38ed7dfbe529089ebba25a14ac4e5d58b12d4fc1c1a0e1e1989ff599aa715ac279b0551f0be1e7df2bfef9f710e50334fb8032f1529000\n=> e00701002b12290500050006210335ee17525b323d982878d8655ee2a77aea13a2dbd4be0127f3bce7558b3edc890600\n<= 00106107b4a959ccaa884cbc0232753f41b2826025639a88f596bb9a4fd5038e68f76af264b3826da328d7aaf66690b1c558b6ed140dd4f57e3148bf8b729e97f32777d075279c89a5c14c6d289406b9316c0a61289f75ef8e3cc881c983fb11ca64912f679281eef8768f3d4789c646e4dc3a9d0321037fe73bac7aabfbd35a0b086b65d4aac2c865448d518b25e19053c0eef05965aa0410fff8522d6811a6aaf6b4b9c0ec1b844d8620a10fcdc36851d3d359338e549317e39fad2ee6b5136813d418df8e375824c2ad9000\n=> e007020000\n<= 47304502210083aeac906c57fe475e25204027f675a5a395452ea4fa5b0d4e080d9c25a5aac30220790f8e8cf88bd9620c3c083b25fd801501eafe06e2858d377b1c44a2502789830103ce497a9360c12773839c5d96b4f58f18def0df864842dd72bf2c59926bf799909000\n",
+  "crypto": {
+    "randomBytesOutputs": [
+      "14ad18c6b3bbe4f63fc258bfc501101f53d8081db6a5ea6692f923356093067f",
+      "78bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de5"
+    ],
+    "randomKeypairOutputs": [
+      "ace0de997aae22929fa1a37ebb26f348580b4043c2649a99e35710d1dcf55b37",
+      "1684a82f0ea3a78855dcc79fbf2749b99e6fa98b0386d81ec247344dbfcff62c",
+      "b009f51cad06f3de968fc609b068aba1db412a8cd52f5d39b6d5ea6e09d42bf1",
+      "2e43d8f54f6b3ba87199365893d9f0792b10053bd3beb43b326a7d778fcbcf30",
+      "b9a908a09fc524889f7ccd292982cd3351bb2c3033dff7c8c1f620d50e37dae5",
+      "9de86022b808867f2b27abf58c4e20560934cc16657fde63e85b16859372fdce",
+      "c43fe929d4e1c9482300c29b5b2630af9701cd955ba5590e9c531409cd804993",
+      "147a64f975fed4af169a4f8fc07798042ec09165dc798acc727a58b379df9942"
+    ]
+  },
+  "http": {
+    "transactions": [
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/challenge",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:09 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-96271c5eccc4e0bb430e26463b8df9e6-a024c3457807a8eb-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "ab6d33a2-82a9-4fbf-997f-452615621a9d"
+          },
+          "body": "{\"json\":{\"version\":0,\"challenge\":{\"data\":\"e253227016c584cbfae9258bc29a0f9e\",\"expiry\":\"2026-11-27T15:07:10Z\"},\"host\":\"trustchain-backend.api.aws.stg.ldg-tech.com\",\"rp\":[{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"03cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2\"},\"signature\":\"3046022100b7b509483bd266c668fc42f873cd12fce0460256a9ed292a132749bbbf6d57a4022100b3354b85eef9e16468120e5812b67035dbaccb62c2ae79c86ed77b6a246428ac\"}],\"protocolVersion\":{\"major\":1,\"minor\":0,\"patch\":0}},\"tlv\":\"0101070201001210e253227016c584cbfae9258bc29a0f9e14010115483046022100b7b509483bd266c668fc42f873cd12fce0460256a9ed292a132749bbbf6d57a4022100b3354b85eef9e16468120e5812b67035dbaccb62c2ae79c86ed77b6a246428ac16046b099c9e202b7472757374636861696e2d6261636b656e642e6170692e6177732e7374672e6c64672d746563682e636f6d320121332103cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2600401000000\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/authenticate",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "connection": "close",
+            "content-length": "1070",
+            "content-type": "application/json",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": "{\"challenge\":{\"version\":0,\"challenge\":{\"data\":\"e253227016c584cbfae9258bc29a0f9e\",\"expiry\":\"2026-11-27T15:07:10Z\"},\"host\":\"trustchain-backend.api.aws.stg.ldg-tech.com\",\"rp\":[{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"03cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2\"},\"signature\":\"3046022100b7b509483bd266c668fc42f873cd12fce0460256a9ed292a132749bbbf6d57a4022100b3354b85eef9e16468120e5812b67035dbaccb62c2ae79c86ed77b6a246428ac\"}],\"protocolVersion\":{\"major\":1,\"minor\":0,\"patch\":0}},\"signature\":{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832\"},\"signature\":\"3045022100c73630f456ad4f82c987f892cf719384de1c8d8ef4cd85aec49d06c2643edeb202206ecc9712df07df3891e749ad5730dd67f01d7b4d428dc8191f2f12a56c38e9e9\",\"attestation\":\"000021012103cce710b4ace62a3597e5b9853463b6bbc45a7d198bf7b698dd885c4fedf98f9d46304402207e32ba205d2a782a9b9e40882d40219f47ba0b28dfdf701b8aeca5a4500e96a202205e96bab5c7eb6f56c5773dca6c171021c71ec677cd2016404d52a956e0d8cde9\"}}"
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:10 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-50b91ca52f9ac8991049277f71a8362b-185591237bb0816f-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "de2f3fa3-ed00-47f9-a4fa-ea37c36a4784"
+          },
+          "body": "{\"access_token\":\"redacted-jwt-1\",\"permissions\":{}}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchains",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-1",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:10 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-02290becca6cdc82d700569042ee2a2a-f645e6e1f8a42840-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "47cdc661-065c-47b8-90f6-b79b4ccf07ea"
+          },
+          "body": "{}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/seed",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-1",
+            "connection": "close",
+            "content-length": "652",
+            "content-type": "application/json",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": "\"010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010110b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a50346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\""
+        },
+        "response": {
+          "status": 204,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "date": "Fri, 27 Nov 2026 14:37:11 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-9636808d2f0f91daf5bdb097d79515d9-d56c3b41a919b4d8-03",
+            "x-correlation-id": "a01363c1-ecee-4eaf-bba3-2c0d9f53b0b5"
+          }
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/refresh",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-1",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:11 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-1c4d451f8e60729ee8639ab646f2b739-84288687a0ad4f22-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "c22084de-910f-4564-b80f-e51615df7762"
+          },
+          "body": "{\"access_token\":\"redacted-jwt-2\",\"permissions\":{\"0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79\":{\"m/\":\"ffffffff\"}}}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchains",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-2",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:11 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-662d456377d7830ba1e1b4498e8edfae-53994eab173a97ee-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "c4040d11-79d3-4a91-8dee-29d5dacb4aeb"
+          },
+          "body": "{\"0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79\":{\"m/\":\"ffffffff\"}}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-2",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:11 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-a5e0056ec5b95d31005e6f173cd59820-b629902f4f319038-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "e29fabd8-f60a-4993-9833-b3094b7cab5c"
+          },
+          "body": "{\"m/\":\"010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010110b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a50346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79/derivation",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-2",
+            "connection": "close",
+            "content-length": "1140",
+            "content-type": "application/json",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": "\"010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010315b8050c8000000080000010800000000621038b0266ea375273afc898c4dacf4ccda34d4b4e4ae77675457ef511184429120c0510adeb9bbfebf1425842ad49ada3b051fd0550792632b35e38519f6f0965c067b8b1fe710866f6e84f08ec00cf6ff5cf19339a8947b812b7075956f06b497626f8712d642c1b271b2fc2a2c44ede88ccdddb70d45dc6208b3fc3506c69f5bfb079b76f062102bcffed6f6c9a2c0826e1b6059433846f1a341f0c9cfd835eb6a837f62d849fb8113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff12aa05104a35286e49ae5ef9d999aed6fa01a9870550ad28ce55840da039aae94fd33625a168cacd03d2465554f6bd786b34331005625eaaa3a88fae4d17f6e932a1d2886cf595bc8faae7d636a2671b14cd681ba3a24a6a880bc6ce74fca4e2b74a7946de0f0621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80621032ec941e18839fb3e14c9ce8391fe249ce0fae265ebb802f28167f5ce923adb5703473045022100e197f9c811f84b722987c205b4a7c85ed9feb6b65590c799092a7b2d507a9eb2022013ef10551a9d4d2775a46eb983441b4950a306768216bc244982190067b364b6\""
+        },
+        "response": {
+          "status": 204,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "date": "Fri, 27 Nov 2026 14:37:13 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-0ad887fdb3d35566ed26510e94c03629-8ad18b38596b9f7d-03",
+            "x-correlation-id": "03c39311-3af3-44d5-a336-baf237f5eed6"
+          }
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-2",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:13 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-fdbb7885e4c13aa9fb3e24d02b5cad8e-058033c459091f95-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "2dcf01cc-ee83-4ae0-9aa7-32e2243d2478"
+          },
+          "body": "{\"m/\":\"010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010110b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a50346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\",\"m/16'\":\"010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010315b8050c8000000080000010800000000621038b0266ea375273afc898c4dacf4ccda34d4b4e4ae77675457ef511184429120c0510adeb9bbfebf1425842ad49ada3b051fd0550792632b35e38519f6f0965c067b8b1fe710866f6e84f08ec00cf6ff5cf19339a8947b812b7075956f06b497626f8712d642c1b271b2fc2a2c44ede88ccdddb70d45dc6208b3fc3506c69f5bfb079b76f062102bcffed6f6c9a2c0826e1b6059433846f1a341f0c9cfd835eb6a837f62d849fb8113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff12aa05104a35286e49ae5ef9d999aed6fa01a9870550ad28ce55840da039aae94fd33625a168cacd03d2465554f6bd786b34331005625eaaa3a88fae4d17f6e932a1d2886cf595bc8faae7d636a2671b14cd681ba3a24a6a880bc6ce74fca4e2b74a7946de0f0621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80621032ec941e18839fb3e14c9ce8391fe249ce0fae265ebb802f28167f5ce923adb5703473045022100e197f9c811f84b722987c205b4a7c85ed9feb6b65590c799092a7b2d507a9eb2022013ef10551a9d4d2775a46eb983441b4950a306768216bc244982190067b364b6\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79/derivation",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-2",
+            "connection": "close",
+            "content-length": "1138",
+            "content-type": "application/json",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": "\"010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010315b8050c8000000080000010800000010621026723866f582172b5cd721b6d535adbcbb49bcf43adfeee4780708ce36a9ccc090510ab299d89319e2e82a3ad8b8f63fb298005501f04adec483beaf2be2a02ec2f9efed56bc4182e1ade71bd5e15f338bf92acb1dd12b8e9034fc018446203dd07f1aca070bbd76c2b2f9e20a0243de5755b6b652d85b79728bb3e9ba2266159568e8915062102adc55cfdaf5fab58511a0aabf4305868545043cfe35ffb0dc5da36be351f0b90113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff12aa051047ddd5abaf4f66ef7fe5ffb5fb82a9b505508e9898602ba2e369ceb14345c2f76ffb6b1ebac4b3af6618af9ecb35b344226e0d056c44e5d35997dbad1b7f41230d2c98980c92950db811b9c194bccbef4f06ea081b761c0254d5c1c2d9a3123bc1330621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80621032d71d410c34d2a69ae10a76ca162fb99ca005e6b605899c3976a65709645988a03463044022020c2975a0e6d3d1fdceecd268bdf0b26310f015e07ab13f7bab2d0776bb965b302206a923c25607755cdb75380559f2e9ba2062ad9cba221e8f152b0b25c7dce7adb\""
+        },
+        "response": {
+          "status": 204,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "date": "Fri, 27 Nov 2026 14:37:14 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-e09e98635d7673572da36306d7a3229e-525556f208628827-03",
+            "x-correlation-id": "a81f7323-075f-427a-81c6-8fac47046651"
+          }
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/challenge",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:14 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-ce5a8f61f8a550c50c02bae3436ebcd3-282c70c2bdc74832-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "db42648c-94bc-45b5-ace3-499fd69b73d1"
+          },
+          "body": "{\"json\":{\"version\":0,\"challenge\":{\"data\":\"caeba781c42a84d3d51d0cb52de1d297\",\"expiry\":\"2026-11-27T15:07:15Z\"},\"host\":\"trustchain-backend.api.aws.stg.ldg-tech.com\",\"rp\":[{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"03cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2\"},\"signature\":\"304502200a92ce52ba9d2cefde4bfb6a6beb7ddfb056f68f32bf31a967e227519e9a06970221008e23c776605245976342275196f3ac6e4a4176109cd1467d38aa5a1a678b21b0\"}],\"protocolVersion\":{\"major\":1,\"minor\":0,\"patch\":0}},\"tlv\":\"0101070201001210caeba781c42a84d3d51d0cb52de1d2971401011547304502200a92ce52ba9d2cefde4bfb6a6beb7ddfb056f68f32bf31a967e227519e9a06970221008e23c776605245976342275196f3ac6e4a4176109cd1467d38aa5a1a678b21b016046b099ca3202b7472757374636861696e2d6261636b656e642e6170692e6177732e7374672e6c64672d746563682e636f6d320121332103cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2600401000000\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/authenticate",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "connection": "close",
+            "content-length": "984",
+            "content-type": "application/json",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": "{\"challenge\":{\"version\":0,\"challenge\":{\"data\":\"caeba781c42a84d3d51d0cb52de1d297\",\"expiry\":\"2026-11-27T15:07:15Z\"},\"host\":\"trustchain-backend.api.aws.stg.ldg-tech.com\",\"rp\":[{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"03cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2\"},\"signature\":\"304502200a92ce52ba9d2cefde4bfb6a6beb7ddfb056f68f32bf31a967e227519e9a06970221008e23c776605245976342275196f3ac6e4a4176109cd1467d38aa5a1a678b21b0\"}],\"protocolVersion\":{\"major\":1,\"minor\":0,\"patch\":0}},\"signature\":{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a8\"},\"signature\":\"304402206aca1a957ee62296a2b6f21e39df9af12fc7abc8dab86bf2dccc80c96170b2b302200139f836e230c70f926cdf2fad4b9a4e5079de77903be399a6f779fe2a592bcf\",\"attestation\":\"0242303033383032376565646638643535363934643234313832363466326232353935343634653337623661326330616333326434613064323235653563663739633739\"}}"
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:14 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-4e42270461db6832b9cc4dc3a23cffee-8d0b443f712011f7-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "15bf2bbb-4bb3-4769-989c-395c982d7f60"
+          },
+          "body": "{\"access_token\":\"redacted-jwt-3\",\"permissions\":{\"0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79\":{\"m/0'/16'/1'\":\"ffffffff\"}}}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-3",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:14 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-7044faf3350d631913b71726d3d7ecec-958b25464e67f39c-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "bee05e00-dfb2-49af-be61-620c815892da"
+          },
+          "body": "{\"m/\":\"010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010110b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a50346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\",\"m/16'\":\"010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010315b8050c8000000080000010800000010621026723866f582172b5cd721b6d535adbcbb49bcf43adfeee4780708ce36a9ccc090510ab299d89319e2e82a3ad8b8f63fb298005501f04adec483beaf2be2a02ec2f9efed56bc4182e1ade71bd5e15f338bf92acb1dd12b8e9034fc018446203dd07f1aca070bbd76c2b2f9e20a0243de5755b6b652d85b79728bb3e9ba2266159568e8915062102adc55cfdaf5fab58511a0aabf4305868545043cfe35ffb0dc5da36be351f0b90113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff12aa051047ddd5abaf4f66ef7fe5ffb5fb82a9b505508e9898602ba2e369ceb14345c2f76ffb6b1ebac4b3af6618af9ecb35b344226e0d056c44e5d35997dbad1b7f41230d2c98980c92950db811b9c194bccbef4f06ea081b761c0254d5c1c2d9a3123bc1330621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80621032d71d410c34d2a69ae10a76ca162fb99ca005e6b605899c3976a65709645988a03463044022020c2975a0e6d3d1fdceecd268bdf0b26310f015e07ab13f7bab2d0776bb965b302206a923c25607755cdb75380559f2e9ba2062ad9cba221e8f152b0b25c7dce7adb\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/challenge",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:15 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-7e0f738c461363d1bc4e008d2af011c6-768069e077eb4a33-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "6412aeba-42e3-4fd4-8c3a-4d24a4910972"
+          },
+          "body": "{\"json\":{\"version\":0,\"challenge\":{\"data\":\"4b86f3b8827f79b0647b0f7360bfe55f\",\"expiry\":\"2026-11-27T15:07:16Z\"},\"host\":\"trustchain-backend.api.aws.stg.ldg-tech.com\",\"rp\":[{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"03cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2\"},\"signature\":\"3046022100e16f45e265bd536f86565b07e0e51bf7f2727360caa0e26771c101479ed62c27022100d5f8f241c1fc9030cdecbe7526065c65a9c8c2819a06da479571c89a4514639a\"}],\"protocolVersion\":{\"major\":1,\"minor\":0,\"patch\":0}},\"tlv\":\"01010702010012104b86f3b8827f79b0647b0f7360bfe55f14010115483046022100e16f45e265bd536f86565b07e0e51bf7f2727360caa0e26771c101479ed62c27022100d5f8f241c1fc9030cdecbe7526065c65a9c8c2819a06da479571c89a4514639a16046b099ca4202b7472757374636861696e2d6261636b656e642e6170692e6177732e7374672e6c64672d746563682e636f6d320121332103cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2600401000000\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/authenticate",
+          "method": "POST",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "connection": "close",
+            "content-length": "1072",
+            "content-type": "application/json",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": "{\"challenge\":{\"version\":0,\"challenge\":{\"data\":\"4b86f3b8827f79b0647b0f7360bfe55f\",\"expiry\":\"2026-11-27T15:07:16Z\"},\"host\":\"trustchain-backend.api.aws.stg.ldg-tech.com\",\"rp\":[{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"03cb7628e7248ddf9c07da54b979f16bf081fb3d173aac0992ad2a44ef6a388ae2\"},\"signature\":\"3046022100e16f45e265bd536f86565b07e0e51bf7f2727360caa0e26771c101479ed62c27022100d5f8f241c1fc9030cdecbe7526065c65a9c8c2819a06da479571c89a4514639a\"}],\"protocolVersion\":{\"major\":1,\"minor\":0,\"patch\":0}},\"signature\":{\"credential\":{\"version\":0,\"curveId\":33,\"signAlgorithm\":1,\"publicKey\":\"036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832\"},\"signature\":\"3045022100f62de190296a090626be6559552befb28b4ba9570b27daddf0f584e414901d7e022010cd2277bd13a26aa7d3d58bcec11453e32e8c1f2f4205c22b9bf06982c76102\",\"attestation\":\"000021012103cce710b4ace62a3597e5b9853463b6bbc45a7d198bf7b698dd885c4fedf98f9d473045022100ccecb17c643a223756328fe4d776bd5aa3768280a1a39a7d36faf8f462ce4821022019c4d6d0b8568d7aa6a60269037be069ea634daf0a479f3f474b404077526339\"}}"
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:15 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-85268e7925b673df56c083fb7da131b1-f4213aa198094fc2-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "279da6f7-8496-425e-9d84-c492a2822a31"
+          },
+          "body": "{\"access_token\":\"redacted-jwt-4\",\"permissions\":{\"0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79\":{\"m/\":\"ffffffff\"}}}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-4",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:16 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-d8688719e9b0d8190f6e5919f3b9e498-d986dd7fabd3604b-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "0c759113-a373-4a96-9d33-22e6ea9fbdf5"
+          },
+          "body": "{\"m/\":\"010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010110b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a50346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\",\"m/16'\":\"010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010315b8050c8000000080000010800000010621026723866f582172b5cd721b6d535adbcbb49bcf43adfeee4780708ce36a9ccc090510ab299d89319e2e82a3ad8b8f63fb298005501f04adec483beaf2be2a02ec2f9efed56bc4182e1ade71bd5e15f338bf92acb1dd12b8e9034fc018446203dd07f1aca070bbd76c2b2f9e20a0243de5755b6b652d85b79728bb3e9ba2266159568e8915062102adc55cfdaf5fab58511a0aabf4305868545043cfe35ffb0dc5da36be351f0b90113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff12aa051047ddd5abaf4f66ef7fe5ffb5fb82a9b505508e9898602ba2e369ceb14345c2f76ffb6b1ebac4b3af6618af9ecb35b344226e0d056c44e5d35997dbad1b7f41230d2c98980c92950db811b9c194bccbef4f06ea081b761c0254d5c1c2d9a3123bc1330621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80621032d71d410c34d2a69ae10a76ca162fb99ca005e6b605899c3976a65709645988a03463044022020c2975a0e6d3d1fdceecd268bdf0b26310f015e07ab13f7bab2d0776bb965b302206a923c25607755cdb75380559f2e9ba2062ad9cba221e8f152b0b25c7dce7adb\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79/commands",
+          "method": "PUT",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-4",
+            "connection": "close",
+            "content-length": "776",
+            "content-type": "application/json",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": "{\"path\":\"m/0'/16'/1'\",\"blocks\":[\"0101010220b0e1e343bd0d5f80bc5bd81aae668e3e9d9f07a48613ec646c68e0df5a48e7420621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832010102113004054167656e7406210335ee17525b323d982878d8655ee2a77aea13a2dbd4be0127f3bce7558b3edc890104fffffffb12aa0510fff8522d6811a6aaf6b4b9c0ec1b844d05507b940566f5d6cee3e052341a17fb0d205a863b8c3dd7d6efdaad351fdc73f1ac0951c0a723d51a923d8e279b1d8a996654669d56c5e89b4f68232be4f2a297a924a8e8a508a12d6a123a7db68d7b233606210335ee17525b323d982878d8655ee2a77aea13a2dbd4be0127f3bce7558b3edc890621037fe73bac7aabfbd35a0b086b65d4aac2c865448d518b25e19053c0eef05965aa0347304502210083aeac906c57fe475e25204027f675a5a395452ea4fa5b0d4e080d9c25a5aac30220790f8e8cf88bd9620c3c083b25fd801501eafe06e2858d377b1c44a250278983\"]}"
+        },
+        "response": {
+          "status": 204,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "date": "Fri, 27 Nov 2026 14:37:17 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-f0e9d13d57008171ce66d547e6447737-7ee06ef888675b13-03",
+            "x-correlation-id": "28ba6959-db28-4628-91b5-1e4de566b2bb"
+          }
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79",
+          "method": "GET",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-3",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "content-type": "application/json",
+            "date": "Fri, 27 Nov 2026 14:37:17 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-1987a60fe1f471fac60228a5f0174640-ff8dd83ae462e833-03",
+            "transfer-encoding": "chunked",
+            "x-correlation-id": "a484411f-925e-4af7-b2a3-108cfadbdaf6"
+          },
+          "body": "{\"m/\":\"010101022078bf368b14cf42a5d962d5a121945be55ae3116034009b7f4e0dad32a9678de50621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010110b0050001020000062102e3e888676dd91799e32c22e48cb4dfff523dfd9b72fb64f20884f5049f1e48640510c5a8d0870a3ad78bddff8160fd167bd905502095283a3e9f100c913062a06247234afefd7b1c2aa6ece3f61255705fd6f22aefba4945be779339bcdbaffa1f4012d9828f2de327fd588bec85e0f173dde61bc56efd09d48344974de2df6bc03cf51c0621030131f0731d45d3db65426401965753bbe18bd81202c38dfcf66e51a099de97a50346304402205a18cef5394aa022f5806ffa91daf83fd8aabf343f682dee07771779071317380220704bf5149bf86547eee332606bcfcf225c1352191b5c5c345567c1162daf99e9\",\"m/16'\":\"010101022038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c790621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e064583201010315b8050c8000000080000010800000010621026723866f582172b5cd721b6d535adbcbb49bcf43adfeee4780708ce36a9ccc090510ab299d89319e2e82a3ad8b8f63fb298005501f04adec483beaf2be2a02ec2f9efed56bc4182e1ade71bd5e15f338bf92acb1dd12b8e9034fc018446203dd07f1aca070bbd76c2b2f9e20a0243de5755b6b652d85b79728bb3e9ba2266159568e8915062102adc55cfdaf5fab58511a0aabf4305868545043cfe35ffb0dc5da36be351f0b90113d04124c65646765722053796e63206d656d6265720621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80104ffffffff12aa051047ddd5abaf4f66ef7fe5ffb5fb82a9b505508e9898602ba2e369ceb14345c2f76ffb6b1ebac4b3af6618af9ecb35b344226e0d056c44e5d35997dbad1b7f41230d2c98980c92950db811b9c194bccbef4f06ea081b761c0254d5c1c2d9a3123bc1330621039de0fd8038f4f8461baed8cd9d72c913a5532380d8fe9b3fd54e731e7c2e40a80621032d71d410c34d2a69ae10a76ca162fb99ca005e6b605899c3976a65709645988a03463044022020c2975a0e6d3d1fdceecd268bdf0b26310f015e07ab13f7bab2d0776bb965b302206a923c25607755cdb75380559f2e9ba2062ad9cba221e8f152b0b25c7dce7adb0101010220b0e1e343bd0d5f80bc5bd81aae668e3e9d9f07a48613ec646c68e0df5a48e7420621036931e7fad52ccbcd514e65171518a77ce5a157156f7a51759ba28001e0645832010102113004054167656e7406210335ee17525b323d982878d8655ee2a77aea13a2dbd4be0127f3bce7558b3edc890104fffffffb12aa0510fff8522d6811a6aaf6b4b9c0ec1b844d05507b940566f5d6cee3e052341a17fb0d205a863b8c3dd7d6efdaad351fdc73f1ac0951c0a723d51a923d8e279b1d8a996654669d56c5e89b4f68232be4f2a297a924a8e8a508a12d6a123a7db68d7b233606210335ee17525b323d982878d8655ee2a77aea13a2dbd4be0127f3bce7558b3edc890621037fe73bac7aabfbd35a0b086b65d4aac2c865448d518b25e19053c0eef05965aa0347304502210083aeac906c57fe475e25204027f675a5a395452ea4fa5b0d4e080d9c25a5aac30220790f8e8cf88bd9620c3c083b25fd801501eafe06e2858d377b1c44a250278983\"}"
+        }
+      },
+      {
+        "request": {
+          "url": "https://trustchain-backend.api.aws.stg.ldg-tech.com/v1/trustchain/0038027eedf8d55694d2418264f2b2595464e37b6a2c0ac32d4a0d225e5cf79c79",
+          "method": "DELETE",
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "authorization": "Bearer redacted-jwt-3",
+            "connection": "close",
+            "host": "trustchain-backend.api.aws.stg.ldg-tech.com",
+            "user-agent": "axios/1.21.1"
+          },
+          "body": ""
+        },
+        "response": {
+          "status": 204,
+          "headers": {
+            "cache-control": "no-store, no-cache, max-age=0",
+            "connection": "close",
+            "date": "Fri, 27 Nov 2026 14:37:17 GMT",
+            "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+            "pragma": "no-cache",
+            "traceparent": "00-d13f3ab16d374a5ea9e5772cec44edd0-a15e313963a042d0-03",
+            "x-correlation-id": "f3ded965-8964-4689-bf7c-04d4a62454d4"
+          }
+        }
+      }
+    ]
+  }
+}

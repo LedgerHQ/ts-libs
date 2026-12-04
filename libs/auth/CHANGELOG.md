@@ -1,5 +1,11 @@
 # @ledgerhq/auth
 
+## 0.3.0
+
+### Minor Changes
+
+- [#194](https://github.com/LedgerHQ/ts-libs/pull/194) [`eeb341e`](https://github.com/LedgerHQ/ts-libs/commit/eeb341e317b7f8ee2746fe85e929a7d42f7818bd) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - Add an optional IdentityProvider.refresh. AuthSDK now renews an expiring or expired token with it before authenticating again; a token that refreshAndRetryWhen rejects still leads to a new authentication
+
 ## 0.2.0
 
 ### Minor Changes

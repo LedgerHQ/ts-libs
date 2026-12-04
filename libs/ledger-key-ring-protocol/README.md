@@ -20,8 +20,10 @@ const provider = new LkrpIdentityProvider(() => store.getState().trustchain);
 ```
 
 The callback may return the credentials directly or as a promise, allowing headless
-consumers to load secrets from external storage. It is called for every authentication;
-results are passed directly to challenge signing and are not retained by the provider.
+consumers to load secrets from external storage. It is called for every authentication and
+refresh. The private key only signs the challenge and is not retained; the provider keeps the
+IdP token of its last login, with the trustchain and member it was issued for, so `refresh`
+can renew the Keycloak token without a new challenge.
 
 ## Testing the SDK with recorded scenarios
 
@@ -74,6 +76,10 @@ a backend change), delete its JSON first:
 rm mocks/scenarios/<slug>.json
 COIN_APPS=/path/to/coin-apps pnpm --filter @ledgerhq/ledger-key-ring-protocol e2e
 ```
+
+The snapshot stores the staging JWTs, which the gitleaks pre-commit hook rejects. Replace each
+distinct JWT with a stable `redacted-jwt-<n>` before committing, the same one everywhere it
+appears: the replay compares the recorded `Authorization` headers with the ones the SDK sends.
 
 Set `RUN_EVEN_IF_SNAPSHOT_EXISTS=1` to run a scenario live without overwriting its snapshot
 (handy to check it still passes against staging). Speculos loopback traffic is filtered out

@@ -20,9 +20,10 @@ import {
 } from "@ledgerhq/hw-ledger-key-ring-protocol/CommandBlock";
 import { TRUSTCHAIN_API_STAGING } from "../../../tests/test-helpers/config";
 import { PutCommandsRequest } from "../../api";
+import { TrustchainEjected } from "../../errors";
 import { HWDeviceProvider } from "../../HWDeviceProvider";
 import { SDK } from "../../sdk";
-import { TrustchainResultType } from "../../types";
+import { MemberCredentials, TrustchainMember, TrustchainResultType } from "../../types";
 import { convertLiveCredentialsToKeyPair } from "../../utils";
 import { CHALLENGE } from "../../__mocks__/challenge";
 
@@ -132,6 +133,46 @@ describe("Trustchain SDK", () => {
     expect(HWDeviceProviderMethodsMocks.withHw).toHaveBeenCalledTimes(2);
   });
 
+  describe("with the caller's public key in uppercase", () => {
+    const trustchain = {
+      applicationPath: "m/0'/16'/0'",
+      rootId: "ROOTID",
+      walletSyncEncryptionKey: "",
+    };
+
+    it("returns restored, not updated, in getOrCreateTrustchain", async () => {
+      const tree = await aliceTree();
+      apiMocks.getTrustchainsMock.mockReturnValue({ ROOTID: tree.serialize() });
+      apiMocks.getTrustchainByIdMock.mockReturnValue(tree.serialize());
+      HWDeviceProviderMethodsMocks.withJwt.mockImplementation(async (_deviceId, job) =>
+        job({ accessToken: "ACCESS TOKEN" }),
+      );
+
+      const sdk = new SDK(sdkContext, hwDeviceProviderMock);
+      const { type, trustchain: restored } = await sdk.getOrCreateTrustchain("", uppercaseAlice());
+
+      expect(type).toBe(TrustchainResultType.restored);
+      expect(restored.applicationPath).toBe("m/0'/16'/0'");
+      expect(HWDeviceProviderMethodsMocks.withHw).not.toHaveBeenCalled();
+      expect(apiMocks.putCommands).not.toHaveBeenCalled();
+    });
+
+    it("lists the members in getMembers", async () => {
+      const tree = await aliceTree();
+      apiMocks.getTrustchainByIdMock.mockReturnValue(tree.serialize());
+      apiMocks.getChalenge.mockReturnValue({ json: {}, tlv: MOCK_DATA.challengeTlv });
+      apiMocks.postAuthenticate.mockReturnValue({
+        accessToken: "BACKEND JWT",
+        permissions: { ROOTID: { "m/0'/16'/0'": ["owner"] } },
+      });
+
+      const sdk = new SDK(sdkContext, hwDeviceProviderMock);
+      const members = await sdk.getMembers(trustchain, uppercaseAlice());
+
+      expect(members.map(m => m.id)).toEqual([MOCK_DATA.members.alice.pubkey]);
+    });
+  });
+
   it("should remove a member from the Trustchain", async () => {
     const { alice, bob, charlie } = MOCK_DATA.members;
 
@@ -207,6 +248,156 @@ describe("Trustchain SDK", () => {
 
     expect(onTrustchainRotation).toHaveBeenCalledWith(sdk, trustchain, alice);
     expect(afterRotation).toHaveBeenCalledWith(newTrustchain);
+  });
+
+  describe("removeMember with a software member as the caller", () => {
+    const rootDevice = new SoftwareDevice(crypto.randomKeypair());
+    const trustchain = {
+      applicationPath: "m/0'/16'/0'",
+      rootId: "ROOTID",
+      walletSyncEncryptionKey: "",
+    };
+
+    afterEach(() => {
+      HWDeviceProviderMethodsMocks.withHw.mockReset();
+    });
+
+    // alice is the caller, with callerPermissions on m/0'/16'/0'; the device signs as the seed
+    async function removeBob({
+      callerPermissions,
+      caller = MOCK_DATA.members.alice,
+      member = {
+        name: "bob",
+        id: MOCK_DATA.members.bob.pubkey,
+        permissions: Permissions.OWNER,
+      },
+      withCharlie = true,
+    }: {
+      callerPermissions: number;
+      caller?: MemberCredentials;
+      member?: TrustchainMember;
+      withCharlie?: boolean;
+    }) {
+      const { alice } = MOCK_DATA.members;
+      const tree = await createTrustChain(rootDevice)
+        .then(t =>
+          t.share(
+            "m/0'/16'/0'",
+            rootDevice,
+            crypto.from_hex(alice.pubkey),
+            "alice",
+            callerPermissions,
+          ),
+        )
+        .then(addMember(rootDevice, "m/0'/16'/0'", "bob"))
+        .then(withBob =>
+          withCharlie ? addMember(rootDevice, "m/0'/16'/0'", "charlie")(withBob) : withBob,
+        );
+
+      apiMocks.getTrustchainByIdMock.mockReturnValue(tree.serialize());
+      apiMocks.getChalenge.mockReturnValue({ json: {}, tlv: MOCK_DATA.challengeTlv });
+      apiMocks.postAuthenticate.mockReturnValue({
+        accessToken: "BACKEND JWT",
+        permissions: { ROOTID: { "m/0'/16'/1'": ["owner"] } },
+      });
+      HWDeviceProviderMethodsMocks.withJwt.mockImplementation(async (_deviceId, job) =>
+        job({ accessToken: "ACCESS TOKEN" }),
+      );
+      const signedByDevice: StreamTree[] = [];
+      HWDeviceProviderMethodsMocks.withHw.mockImplementation(async (_deviceId, job) => {
+        const signed = await job(rootDevice);
+        signedByDevice.push(signed);
+        return signed;
+      });
+
+      const sdk = new SDK(sdkContext, hwDeviceProviderMock);
+      await sdk.removeMember("", trustchain, caller, member);
+
+      // the device closes the stream, then derives m/0'/16'/1' with the caller as its first member
+      const newStream = signedByDevice[signedByDevice.length - 1].getChild("m/0'/16'/1'");
+      const addedByDevice = (await newStream!.resolve()).getMembersData();
+      const sent = JSON.stringify([
+        await jsonRequestContent(apiMocks.postDerivation),
+        await jsonRequestContent(apiMocks.putCommands),
+      ]);
+      return { addedByDevice, sent };
+    }
+
+    it.each([
+      {
+        caller: "a KEY_READER | ADD_MEMBER caller with other members left",
+        callerPermissions: Permissions.KEY_READER | Permissions.ADD_MEMBER,
+        withCharlie: true,
+      },
+      {
+        caller: "a KEY_READER | KEY_CREATOR caller removing the only other member",
+        callerPermissions: Permissions.KEY_READER | Permissions.KEY_CREATOR,
+        withCharlie: false,
+      },
+    ])("refuses $caller before closing the stream", async ({ callerPermissions, withCharlie }) => {
+      await expect(removeBob({ callerPermissions, withCharlie })).rejects.toThrow(
+        "removeMember needs a caller with the OWNER permissions.",
+      );
+      expect(HWDeviceProviderMethodsMocks.withHw).not.toHaveBeenCalled();
+    });
+
+    it("refuses to remove the caller when the id is given in uppercase", async () => {
+      const { alice } = MOCK_DATA.members;
+
+      await expect(
+        removeBob({
+          callerPermissions: Permissions.OWNER,
+          member: { name: "alice", permissions: Permissions.OWNER, id: alice.pubkey.toUpperCase() },
+        }),
+      ).rejects.toThrow("removeMember must not be used to remove the current member.");
+      expect(HWDeviceProviderMethodsMocks.withHw).not.toHaveBeenCalled();
+    });
+
+    it("keeps an OWNER caller as OWNER", async () => {
+      const { alice } = MOCK_DATA.members;
+      const { addedByDevice } = await removeBob({ callerPermissions: Permissions.OWNER });
+
+      expect(addedByDevice).toEqual([
+        expect.objectContaining({ id: alice.pubkey, permissions: Permissions.OWNER }),
+      ]);
+    });
+
+    it("finds a caller whose public key is given in uppercase", async () => {
+      const { alice, charlie } = MOCK_DATA.members;
+      const { addedByDevice, sent } = await removeBob({
+        callerPermissions: Permissions.OWNER,
+        caller: { ...alice, pubkey: alice.pubkey.toUpperCase() },
+      });
+
+      expect(addedByDevice).toEqual([
+        expect.objectContaining({ id: alice.pubkey, permissions: Permissions.OWNER }),
+      ]);
+      expect(sent).toContain(charlie.pubkey);
+    });
+
+    it("removes a member whose id is given in uppercase", async () => {
+      const { bob, charlie } = MOCK_DATA.members;
+      const { sent } = await removeBob({
+        callerPermissions: Permissions.OWNER,
+        member: { name: "bob", permissions: Permissions.OWNER, id: bob.pubkey.toUpperCase() },
+      });
+
+      expect(sent).not.toContain(bob.pubkey);
+      expect(sent).toContain(charlie.pubkey);
+    });
+
+    it("refuses a caller that is not a member before closing the stream", async () => {
+      const stranger = crypto.randomKeypair();
+      const strangerCredentials = {
+        pubkey: crypto.to_hex(stranger.publicKey),
+        privatekey: crypto.to_hex(stranger.privateKey),
+      };
+
+      await expect(
+        removeBob({ callerPermissions: Permissions.OWNER, caller: strangerCredentials }),
+      ).rejects.toBeInstanceOf(TrustchainEjected);
+      expect(HWDeviceProviderMethodsMocks.withHw).not.toHaveBeenCalled();
+    });
   });
 
   it("rejects an application stream in which the backend injected a member", async () => {
@@ -332,6 +523,17 @@ const MOCK_DATA = {
 
 function createTrustChain(device: Device): Promise<StreamTree> {
   return StreamTree.createNewTree(device);
+}
+
+function uppercaseAlice(): MemberCredentials {
+  const { alice } = MOCK_DATA.members;
+  return { ...alice, pubkey: alice.pubkey.toUpperCase() };
+}
+
+async function aliceTree(): Promise<StreamTree> {
+  const { alice } = MOCK_DATA.members;
+  const device = new SoftwareDevice(convertLiveCredentialsToKeyPair(alice));
+  return createTrustChain(device).then(addMember(device, "m/0'/16'/0'", "alice"));
 }
 
 function addMember(

@@ -1,7 +1,12 @@
 import { Permissions } from "@ledgerhq/hw-ledger-key-ring-protocol";
 import { TrustchainEjected } from "../../errors";
 import { MockSDK } from "../../mockSdk";
-import { TrustchainResultType, type Trustchain, type TrustchainSDKContext } from "../../types";
+import {
+  TrustchainResultType,
+  type MemberCredentials,
+  type Trustchain,
+  type TrustchainSDKContext,
+} from "../../types";
 
 const makeSdk = (
   name: string,
@@ -11,6 +16,11 @@ const makeSdk = (
   const context: TrustchainSDKContext = { applicationId, name, apiBaseUrl: "https://api.test" };
   return new MockSDK(context, lifecycle);
 };
+
+const inUppercase = (credentials: MemberCredentials): MemberCredentials => ({
+  ...credentials,
+  pubkey: credentials.pubkey.toUpperCase(),
+});
 
 const setupWithBob = async (lifecycle?: ConstructorParameters<typeof MockSDK>[1]) => {
   const owner = makeSdk("owner", 16, lifecycle);
@@ -147,6 +157,104 @@ describe("MockSDK", () => {
     await expect(bob.restoreTrustchain(trustchain, bobCredentials)).resolves.toEqual(trustchain);
   });
 
+  it("addMember ignores the case of an id already there", async () => {
+    const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+    const member = {
+      id: credentials.pubkey.toUpperCase(),
+      name: "a",
+      permissions: Permissions.OWNER,
+    };
+
+    await sdk.addMember(trustchain, credentials, member);
+
+    expect(await sdk.getMembers(trustchain, credentials)).toHaveLength(1);
+  });
+
+  it("addMember treats a signed permission mask as the stored permissions", async () => {
+    const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+    const permissions = Permissions.OWNER & ~Permissions.KEY_REVOKER;
+    const bob = { id: "mock-pub-key-bob", name: "bob", permissions };
+
+    await sdk.addMember(trustchain, credentials, bob);
+    await sdk.addMember(trustchain, credentials, bob);
+
+    expect(await sdk.getMembers(trustchain, credentials)).toContainEqual({
+      ...bob,
+      permissions: permissions >>> 0,
+    });
+  });
+
+  it.each([2 ** 32 + 1, 1.5, -(2 ** 31) - 1])(
+    "addMember refuses permissions %s that do not fit in 32 bits, as the real SDK",
+    async permissions => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+      const bob = { id: "mock-pub-key-bob", name: "bob", permissions };
+
+      await expect(sdk.addMember(trustchain, credentials, bob)).rejects.toThrow(
+        `permissions ${permissions} do not fit in 32 bits`,
+      );
+      expect(await sdk.getMembers(trustchain, credentials)).toHaveLength(1);
+    },
+  );
+
+  it("addMember refuses a closed application, as the real SDK", async () => {
+    const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+    const other = makeSdk("alice-2", 17);
+    const otherCredentials = await other.initMemberCredentials();
+    await other.getOrCreateTrustchain("", otherCredentials);
+    await sdk.destroyApplication(trustchain, credentials);
+    const bobCredentials = await makeSdk("bob").initMemberCredentials();
+    const bob = { id: bobCredentials.pubkey, name: "bob", permissions: Permissions.OWNER };
+
+    const added = sdk.addMember(trustchain, credentials, bob);
+
+    await expect(added).rejects.toBeInstanceOf(TrustchainEjected);
+    await expect(added).rejects.toThrow("application stream m/0'/16'/0' is closed");
+    await other.destroyTrustchain(trustchain, otherCredentials);
+  });
+
+  it("gives the software member the requested permissions", async () => {
+    const { trustchain } = await sdk.getOrCreateTrustchain("", credentials, {
+      softwareMemberPermissions: Permissions.KEY_READER,
+    });
+
+    await expect(sdk.getMembers(trustchain, credentials)).resolves.toEqual([
+      { id: credentials.pubkey, name: "alice", permissions: Permissions.KEY_READER },
+    ]);
+  });
+
+  it("stores a signed software member permission mask unsigned, as the stream does", async () => {
+    const permissions = Permissions.OWNER & ~Permissions.KEY_REVOKER;
+    const { trustchain } = await sdk.getOrCreateTrustchain("", credentials, {
+      softwareMemberPermissions: permissions,
+    });
+
+    await expect(sdk.getMembers(trustchain, credentials)).resolves.toEqual([
+      { id: credentials.pubkey, name: "alice", permissions: 0xfffffffb },
+    ]);
+  });
+
+  it("refuses software member permissions that do not fit in 32 bits, as the real SDK", async () => {
+    await expect(
+      sdk.getOrCreateTrustchain("", credentials, { softwareMemberPermissions: 2 ** 32 }),
+    ).rejects.toThrow(`permissions ${2 ** 32} do not fit in 32 bits`);
+  });
+
+  it.each([
+    "getStreams",
+    "getApplicationStream",
+    "addMemberToApplicationWithDevice",
+    "addMemberToStreamWithDevice",
+    "createStreamWithDevice",
+    "prepareApplicationStreamRotationWithDevice",
+    "closeApplicationStreamWithDevice",
+    "closeStreamWithDevice",
+    "signStreamCloseWithDevice",
+    "sendStreamCloseWithDevice",
+  ] as const)("rejects %s, which it does not mock", async method => {
+    await expect(sdk[method]()).rejects.toThrow(`${method} is not mocked`);
+  });
+
   it("addMember creates the application when it does not exist yet", async () => {
     const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
     const other = makeSdk("alice-other-app", 17);
@@ -167,6 +275,41 @@ describe("MockSDK", () => {
     );
   });
 
+  describe("accepts the caller's public key in uppercase, like the real SDK", () => {
+    it("restores in getOrCreateTrustchain without adding the caller again", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      const again = await sdk.getOrCreateTrustchain("", inUppercase(credentials));
+
+      expect(again.type).toBe(TrustchainResultType.restored);
+      expect(await sdk.getMembers(trustchain, credentials)).toHaveLength(1);
+    });
+
+    it("lists the members in getMembers", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      const members = await sdk.getMembers(trustchain, inUppercase(credentials));
+
+      expect(members.map(m => m.id)).toEqual([credentials.pubkey]);
+    });
+
+    it("restores in restoreTrustchain", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      await expect(sdk.restoreTrustchain(trustchain, inUppercase(credentials))).resolves.toEqual(
+        trustchain,
+      );
+    });
+
+    it("destroys in destroyApplication", async () => {
+      const { trustchain } = await sdk.getOrCreateTrustchain("", credentials);
+
+      await expect(sdk.destroyApplication(trustchain, inUppercase(credentials))).resolves.toEqual({
+        trustchainDestroyed: true,
+      });
+    });
+  });
+
   describe("removeMember", () => {
     it("refuses to remove itself", async () => {
       const { owner, ownerCredentials, trustchain } = await setupWithBob();
@@ -177,6 +320,66 @@ describe("MockSDK", () => {
           permissions: Permissions.OWNER,
         }),
       ).rejects.toThrow("cannot remove self");
+      await owner.destroyTrustchain(trustchain, ownerCredentials);
+    });
+
+    it("ignores the case of the ids, as the real SDK", async () => {
+      const { owner, ownerCredentials, trustchain, bob } = await setupWithBob();
+      await expect(
+        owner.removeMember("", trustchain, ownerCredentials, {
+          id: ownerCredentials.pubkey.toUpperCase(),
+          name: "owner",
+          permissions: Permissions.OWNER,
+        }),
+      ).rejects.toThrow("cannot remove self");
+
+      const rotated = await owner.removeMember("", trustchain, ownerCredentials, {
+        ...bob,
+        id: bob.id.toUpperCase(),
+      });
+
+      const members = await owner.getMembers(rotated, ownerCredentials);
+      expect(members.map(m => m.id)).toEqual([ownerCredentials.pubkey]);
+      await owner.destroyTrustchain(trustchain, ownerCredentials);
+    });
+
+    it("accepts a caller whose public key is given in uppercase, as the real SDK", async () => {
+      const { owner, ownerCredentials, trustchain, bob } = await setupWithBob();
+
+      const rotated = await owner.removeMember(
+        "",
+        trustchain,
+        { ...ownerCredentials, pubkey: ownerCredentials.pubkey.toUpperCase() },
+        bob,
+      );
+
+      const members = await owner.getMembers(rotated, ownerCredentials);
+      expect(members.map(m => m.id)).toEqual([ownerCredentials.pubkey]);
+      await owner.destroyTrustchain(trustchain, ownerCredentials);
+    });
+
+    it("refuses a caller without the OWNER permissions, as the real SDK", async () => {
+      const owner = makeSdk("owner");
+      const ownerCredentials = await owner.initMemberCredentials();
+      const { trustchain } = await owner.getOrCreateTrustchain("", ownerCredentials);
+      const reader = makeSdk("reader");
+      const readerCredentials = await reader.initMemberCredentials();
+      await owner.addMember(trustchain, ownerCredentials, {
+        id: readerCredentials.pubkey,
+        name: "reader",
+        permissions: Permissions.KEY_READER | Permissions.KEY_CREATOR,
+      });
+      const ownerMember = {
+        id: ownerCredentials.pubkey,
+        name: "owner",
+        permissions: Permissions.OWNER,
+      };
+
+      await expect(
+        reader.removeMember("", trustchain, readerCredentials, ownerMember),
+      ).rejects.toThrow("removeMember needs a caller with the OWNER permissions.");
+      const members = await owner.getMembers(trustchain, ownerCredentials);
+      expect(members.map(m => m.id)).toEqual([ownerCredentials.pubkey, readerCredentials.pubkey]);
       await owner.destroyTrustchain(trustchain, ownerCredentials);
     });
 
