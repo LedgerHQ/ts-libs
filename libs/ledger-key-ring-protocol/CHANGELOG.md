@@ -1,5 +1,31 @@
 # @ledgerhq/ledger-key-ring-protocol
 
+## 1.3.0
+
+### Minor Changes
+
+- [#239](https://github.com/LedgerHQ/ts-libs/pull/239) [`5ccf887`](https://github.com/LedgerHQ/ts-libs/commit/5ccf887452b2fc051420ffeba6fe717059f52b5c) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - Add signStreamCloseWithDevice and sendStreamCloseWithDevice to TrustchainSDK (a full implementation, such as a test fake, needs them): sign the close of a stream before creating its next generation, send it afterwards, when closeStreamWithDevice can no longer find it
+
+- [#193](https://github.com/LedgerHQ/ts-libs/pull/193) [`f53ac36`](https://github.com/LedgerHQ/ts-libs/commit/f53ac36ca93949be645413dd5d555baa9062df0b) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - Add useDeviceJwt, cacheDeviceJwt and hasOwnDeviceJwt to TrustchainSDK (a full implementation, such as a test fake, needs them too), and log the device in once when the backend refuses a cached device login. After a refreshed or renewed login, a permission refusal now throws TrustchainNotAllowed and a path mismatch TrustchainOutdated, instead of the raw HTTP error
+
+- [#197](https://github.com/LedgerHQ/ts-libs/pull/197) [`082a6ac`](https://github.com/LedgerHQ/ts-libs/commit/082a6ac445df2331fc898a2623a50db03a3f69ae) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - LkrpIdentityProvider now renews an expiring or expired Keycloak token by refreshing the IdP token of its last login (GET /openid/v1/token/refresh) and exchanging it again, instead of signing a new challenge. It logs in again when the refresh fails or the trustchain or member changed since.
+
+- [#192](https://github.com/LedgerHQ/ts-libs/pull/192) [`b51ffc1`](https://github.com/LedgerHQ/ts-libs/commit/b51ffc11f0a5211841d88b5b058e75d4a7ea962d) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - Add getStreams, getApplicationStream, addMemberToApplicationWithDevice, addMemberToStreamWithDevice, createStreamWithDevice, prepareApplicationStreamRotationWithDevice, closeApplicationStreamWithDevice and closeStreamWithDevice to TrustchainSDK (a full implementation, such as a test fake, needs them), and softwareMemberPermissions to getOrCreateTrustchain. addMember now refuses a closed application stream (TrustchainEjected, as restoreTrustchain) and permissions that do not fit in 32 bits. A failed JWT refresh is logged without its request, which carried the JWT
+
+### Patch Changes
+
+- [#246](https://github.com/LedgerHQ/ts-libs/pull/246) [`176f59c`](https://github.com/LedgerHQ/ts-libs/commit/176f59c7d1d006be284a8e475f767749a52c44f1) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - getMembers and getOrCreateTrustchain recognise the caller whatever the case of its public key, like removeMember: getOrCreateTrustchain returns restored, not updated, for an existing member. MockSDK does the same in every caller check
+
+- [#210](https://github.com/LedgerHQ/ts-libs/pull/210) [`4cbc7f2`](https://github.com/LedgerHQ/ts-libs/commit/4cbc7f2e0db64dc62efbf7edfbf66a1a8c172ab6) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - getStreams leaves out the root stream with the new root-path parsing of hw-ledger-key-ring-protocol
+
+- [#241](https://github.com/LedgerHQ/ts-libs/pull/241) [`efd4195`](https://github.com/LedgerHQ/ts-libs/commit/efd4195b85e152168e70e0e07b926ad65cacef21) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - createStreamWithDevice refuses a first generation other than 0' and a generation that skips the next one
+
+- [#240](https://github.com/LedgerHQ/ts-libs/pull/240) [`50051fe`](https://github.com/LedgerHQ/ts-libs/commit/50051fee08d72f3529da7f121d54737ee46b4137) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - removeMember refuses a caller without the OWNER permissions before the stream is closed, compares ids ignoring case, like addMember, and throws TrustchainEjected when the caller is not a member
+- Updated dependencies [[`b51ffc1`](https://github.com/LedgerHQ/ts-libs/commit/b51ffc11f0a5211841d88b5b058e75d4a7ea962d), [`eeb341e`](https://github.com/LedgerHQ/ts-libs/commit/eeb341e317b7f8ee2746fe85e929a7d42f7818bd), [`4cbc7f2`](https://github.com/LedgerHQ/ts-libs/commit/4cbc7f2e0db64dc62efbf7edfbf66a1a8c172ab6)]:
+  - @ledgerhq/hw-ledger-key-ring-protocol@1.2.0
+  - @ledgerhq/auth@0.3.0
+  - @ledgerhq/hw-transport@6.37.1
+
 ## 1.2.2
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @ledgerhq/devices
 
+## 8.19.1
+
+### Patch Changes
+
+- [#227](https://github.com/LedgerHQ/ts-libs/pull/227) [`4a87876`](https://github.com/LedgerHQ/ts-libs/commit/4a87876fb228cf1160881d1c4556ee0aeee2ae29) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - chore(deps): update dependency semver to v7.8.6
+  
+  - Updated `semver` to `7.8.6`
+
 ## 8.19.0
 
 ### Minor Changes

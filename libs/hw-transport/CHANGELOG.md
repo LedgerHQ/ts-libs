@@ -1,5 +1,12 @@
 # @ledgerhq/hw-transport
 
+## 6.37.1
+
+### Patch Changes
+
+- Updated dependencies [[`4a87876`](https://github.com/LedgerHQ/ts-libs/commit/4a87876fb228cf1160881d1c4556ee0aeee2ae29)]:
+  - @ledgerhq/devices@8.19.1
+
 ## 6.37.0
 
 ### Minor Changes

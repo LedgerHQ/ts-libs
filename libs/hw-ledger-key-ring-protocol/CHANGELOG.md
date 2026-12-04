@@ -1,5 +1,18 @@
 # @ledgerhq/hw-ledger-key-ring-protocol
 
+## 1.2.0
+
+### Minor Changes
+
+- [#192](https://github.com/LedgerHQ/ts-libs/pull/192) [`b51ffc1`](https://github.com/LedgerHQ/ts-libs/commit/b51ffc11f0a5211841d88b5b058e75d4a7ea962d) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - Keep child streams given before their parent in StreamTree.from
+
+- [#210](https://github.com/LedgerHQ/ts-libs/pull/210) [`4cbc7f2`](https://github.com/LedgerHQ/ts-libs/commit/4cbc7f2e0db64dc62efbf7edfbf66a1a8c172ab6) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - Fix the key SoftwareDevice derives or reads for a stream below the stream that holds its key, so it matches the device. readKey and StreamTreeCipher return a different key there than earlier versions. getPublishKeyEvent also returns the path of the stream that holds the key. DerivationPath.toIndexArray parses the root path ("", "m", "m/") as [] instead of [NaN], so StreamTree.update on the root stream replaces it, and a derived stream with an empty path is refused. It throws on any other malformed component (empty, not a number, above 2^31 - 1) instead of returning NaN, which the device encoding wrote as 0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @ledgerhq/hw-transport@6.37.1
+
 ## 1.1.0
 
 ### Minor Changes
