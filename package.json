@@ -19,7 +19,7 @@
     "@changesets/cli": "3.1.0",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
-    "knip": "6.49.0",
+    "knip": "6.52.0",
     "nx": "24.1.0",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
