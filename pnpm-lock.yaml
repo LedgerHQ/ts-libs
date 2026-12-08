@@ -190,8 +190,8 @@ catalogs:
       specifier: 21.3.0
       version: 21.3.0
     '@ledgerhq/device-management-kit':
-      specifier: 1.13.0
-      version: 1.13.0
+      specifier: 1.14.0
+      version: 1.14.0
     '@ledgerhq/device-transport-kit-speculos':
       specifier: 1.3.0
       version: 1.3.0
@@ -657,10 +657,10 @@ importers:
     devDependencies:
       '@ledgerhq/device-management-kit':
         specifier: 'catalog:'
-        version: 1.13.0(rxjs@7.8.2)
+        version: 1.14.0(rxjs@7.8.2)
       '@ledgerhq/device-transport-kit-speculos':
         specifier: 'catalog:'
-        version: 1.3.0(@ledgerhq/device-management-kit@1.13.0(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 1.3.0(@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@ledgerhq/devices':
         specifier: workspace:*
         version: link:../devices
@@ -669,7 +669,7 @@ importers:
         version: link:../hw-transport-mocker
       '@ledgerhq/speculos-device-controller':
         specifier: 'catalog:'
-        version: 0.4.1(@ledgerhq/device-management-kit@1.13.0(rxjs@7.8.2))
+        version: 0.4.1(@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2))
       '@swc/core':
         specifier: 'catalog:'
         version: 1.16.22
@@ -1596,8 +1596,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@ledgerhq/device-management-kit@1.13.0':
-    resolution: {integrity: sha512-7GJAakTztXvhamnNRHT0JaCDqsS3MCwyK0qWBEGLPDNW0o59H79jzY1GW0Tkq80+KhNmWk/ZpGoK6TQnuCr4Cg==}
+  '@ledgerhq/device-management-kit@1.14.0':
+    resolution: {integrity: sha512-SGVRkVDEzQ9qOm+VW1RvkQMuaFk/AjzJ4muMjlLX3vrmWs7gBccfv5vEBvEpuN5INO9o9D9pJe+pHxEzDDR++A==}
     peerDependencies:
       rxjs: 7.8.2
 
@@ -5549,7 +5549,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@ledgerhq/device-management-kit@1.13.0(rxjs@7.8.2)':
+  '@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2)':
     dependencies:
       '@noble/hashes': 1.8.0
       inversify: 7.5.1(reflect-metadata@0.2.2)
@@ -5565,16 +5565,16 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@ledgerhq/device-transport-kit-speculos@1.3.0(@ledgerhq/device-management-kit@1.13.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@ledgerhq/device-transport-kit-speculos@1.3.0(@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 1.14.0(rxjs@7.8.2)
       '@sentry/minimal': 6.19.7
       purify-ts: 2.1.0
       rxjs: 7.8.2
 
-  '@ledgerhq/speculos-device-controller@0.4.1(@ledgerhq/device-management-kit@1.13.0(rxjs@7.8.2))':
+  '@ledgerhq/speculos-device-controller@0.4.1(@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2))':
     dependencies:
-      '@ledgerhq/device-management-kit': 1.13.0(rxjs@7.8.2)
+      '@ledgerhq/device-management-kit': 1.14.0(rxjs@7.8.2)
 
   '@manypkg/find-root@3.1.0':
     dependencies:
