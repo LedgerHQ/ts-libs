@@ -15,12 +15,12 @@
     "release": "changeset publish"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "2.0.0",
+    "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.1.0",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
-    "knip": "6.49.0",
-    "nx": "24.1.0",
+    "knip": "6.52.0",
+    "nx": "24.1.1",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "typescript": "catalog:"
@@ -28,5 +28,5 @@
   "engines": {
     "node": ">=26.0.0"
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.26.0"
 }

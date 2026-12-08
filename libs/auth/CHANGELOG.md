@@ -1,5 +1,11 @@
 # @ledgerhq/auth
 
+## 0.4.0
+
+### Minor Changes
+
+- [#259](https://github.com/LedgerHQ/ts-libs/pull/259) [`eccfa75`](https://github.com/LedgerHQ/ts-libs/commit/eccfa755ecbc5dc6e43cdf8d1aac9220d76c2e2e) Thanks [@michalmisiejuk-ext-collab](https://github.com/michalmisiejuk-ext-collab)! - The Keycloak challenge request calls `fetch` without a receiver, so a browser's native `fetch`, the default or one passed in the `fetch` option, no longer throws "Illegal invocation"
+
 ## 0.3.0
 
 ### Minor Changes

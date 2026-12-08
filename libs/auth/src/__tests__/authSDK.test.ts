@@ -76,6 +76,18 @@ describe("AuthSDK", () => {
     );
   });
 
+  it("should call fetch without a receiver, as a browser's fetch requires", async () => {
+    const receivers: unknown[] = [];
+    const fetch = function (this: unknown) {
+      receivers.push(this);
+      return Promise.resolve(Response.json("challenge"));
+    } as typeof globalThis.fetch;
+
+    await new AuthSDK(config, { provider: identityProvider, fetch }).withToken({ queryFn });
+
+    expect(receivers).toEqual([undefined]);
+  });
+
   it("retrieves a Keycloak JWT with PKCE by default", async () => {
     await new AuthSDK(config, {
       provider: identityProvider,

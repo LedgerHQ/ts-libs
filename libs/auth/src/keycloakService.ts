@@ -12,7 +12,8 @@ export class HttpKeycloakService implements KeycloakService {
     fetch: FetchFn = globalThis.fetch,
   ) {
     this.getBaseUrl = typeof getBaseUrl === "string" ? () => getBaseUrl : getBaseUrl;
-    this.#fetch = fetch;
+    // A browser's fetch throws "Illegal invocation" when called with a receiver
+    this.#fetch = (...args) => fetch(...args);
   }
 
   get baseUrl(): string {
