@@ -1,5 +1,15 @@
 # @ledgerhq/ledger-key-ring-protocol
 
+## 1.3.1
+
+### Patch Changes
+
+- [#250](https://github.com/LedgerHQ/ts-libs/pull/250) [`4598ef9`](https://github.com/LedgerHQ/ts-libs/commit/4598ef9bdac5f3c9c3516447eaa7ecef2962dcd6) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - chore(deps): update dependency ws to v8.23.1
+  
+  - Updated `ws` to `8.23.1`
+- Updated dependencies [[`eccfa75`](https://github.com/LedgerHQ/ts-libs/commit/eccfa755ecbc5dc6e43cdf8d1aac9220d76c2e2e)]:
+  - @ledgerhq/auth@0.4.0
+
 ## 1.3.0
 
 ### Minor Changes
