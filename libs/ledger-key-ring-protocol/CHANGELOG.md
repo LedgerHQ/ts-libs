@@ -1,5 +1,11 @@
 # @ledgerhq/ledger-key-ring-protocol
 
+## 1.4.0
+
+### Minor Changes
+
+- [#219](https://github.com/LedgerHQ/ts-libs/pull/219) [`1a5fad3`](https://github.com/LedgerHQ/ts-libs/commit/1a5fad3cf4df436fe2b8a69a5386337e99ebed64) Thanks [@gre-ledger](https://github.com/gre-ledger)! - Use the global WebSocket instead of the abandoned isomorphic-ws and drop ws from runtime dependencies (Node consumers need Node 22+)
+
 ## 1.3.1
 
 ### Patch Changes

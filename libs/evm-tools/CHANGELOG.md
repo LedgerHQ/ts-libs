@@ -1,5 +1,13 @@
 # @ledgerhq/evm-tools
 
+## 2.1.2
+
+### Patch Changes
+
+- [#253](https://github.com/LedgerHQ/ts-libs/pull/253) [`3e34418`](https://github.com/LedgerHQ/ts-libs/commit/3e344182755deaa39f8cdcf8b721e3bdfb104731) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - chore(deps): update dependency axios to v1.22.0
+  
+  - Updated `axios` to `1.22.0`
+
 ## 2.1.1
 
 ### Patch Changes
