@@ -229,8 +229,8 @@ catalogs:
       specifier: ^4.17.27
       version: 4.17.28
     '@types/node':
-      specifier: 26.6.11
-      version: 26.6.11
+      specifier: 26.6.12
+      version: 26.6.12
     '@types/react':
       specifier: 19.3.3
       version: 19.3.3
@@ -344,16 +344,16 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
       msw:
         specifier: 'catalog:'
-        version: 2.7.6(@types/node@26.6.11)(typescript@7.0.2)
+        version: 2.7.6(@types/node@26.6.12)(typescript@7.0.2)
       oxlint:
         specifier: 'catalog:'
         version: 1.96.0
@@ -378,13 +378,13 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       '@types/semver':
         specifier: 'catalog:'
         version: 7.8.0
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -427,13 +427,13 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-environment-jsdom:
         specifier: 'catalog:'
         version: 30.5.2(supports-color@8.1.1)
@@ -485,10 +485,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -528,10 +528,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -565,10 +565,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -605,10 +605,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -672,7 +672,7 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       '@types/ws':
         specifier: 'catalog:'
         version: 8.18.2
@@ -687,19 +687,19 @@ importers:
         version: 3.2.0
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
       msw:
         specifier: 'catalog:'
-        version: 2.7.6(@types/node@26.6.11)(typescript@7.0.2)
+        version: 2.7.6(@types/node@26.6.12)(typescript@7.0.2)
       oxlint:
         specifier: 'catalog:'
         version: 1.96.0
       ts-node:
         specifier: 10.9.2
-        version: 10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2)
+        version: 10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -727,10 +727,10 @@ importers:
         version: 4.17.28
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-environment-jsdom:
         specifier: 'catalog:'
         version: 30.5.2(supports-color@8.1.1)
@@ -761,10 +761,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -788,10 +788,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -825,13 +825,13 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       axios:
         specifier: 'catalog:'
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -859,10 +859,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -886,10 +886,10 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -923,13 +923,13 @@ importers:
         version: 30.0.0
       '@types/node':
         specifier: 'catalog:'
-        version: 26.6.11
+        version: 26.6.12
       ecpair:
         specifier: 3.0.2
         version: 3.0.2(typescript@7.0.2)
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -2485,8 +2485,8 @@ packages:
   '@types/lodash@4.17.28':
     resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
-  '@types/node@26.6.11':
-    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
@@ -5221,31 +5221,31 @@ snapshots:
 
   '@inquirer/ansi@1.0.2': {}
 
-  '@inquirer/confirm@5.1.21(@types/node@26.6.11)':
+  '@inquirer/confirm@5.1.21(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.11)
-      '@inquirer/type': 3.0.10(@types/node@26.6.11)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
-  '@inquirer/core@10.3.2(@types/node@26.6.11)':
+  '@inquirer/core@10.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.6.11)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       cli-width: 4.1.0
       mute-stream: 2.0.0
       signal-exit: 4.1.0
       wrap-ansi: 6.2.0
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@inquirer/figures@1.0.15': {}
 
-  '@inquirer/type@3.0.10(@types/node@26.6.11)':
+  '@inquirer/type@3.0.10(@types/node@26.6.12)':
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@inversifyjs/common@1.5.0': {}
 
@@ -5296,13 +5296,13 @@ snapshots:
   '@jest/console@30.5.2':
     dependencies:
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       chalk: 4.1.2
       jest-message-util: 30.5.1
       jest-util: 30.5.1
       slash: 3.0.0
 
-  '@jest/core@30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))':
+  '@jest/core@30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))':
     dependencies:
       '@jest/console': 30.5.2
       '@jest/pattern': 30.5.0
@@ -5310,7 +5310,7 @@ snapshots:
       '@jest/test-result': 30.5.2
       '@jest/transform': 30.5.2(supports-color@8.1.1)
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       ci-info: 4.5.0
@@ -5318,7 +5318,7 @@ snapshots:
       fast-json-stable-stringify: 2.1.0
       graceful-fs: 4.2.12
       jest-changed-files: 30.5.1
-      jest-config: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+      jest-config: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-haste-map: 30.5.1
       jest-message-util: 30.5.1
       jest-regex-util: 30.5.0
@@ -5352,7 +5352,7 @@ snapshots:
       '@jest/fake-timers': 30.5.2
       '@jest/types': 30.5.1
       '@types/jsdom': 21.1.7
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       jest-mock: 30.5.2
       jest-util: 30.5.1
       jsdom: 26.1.0(supports-color@8.1.1)
@@ -5361,7 +5361,7 @@ snapshots:
     dependencies:
       '@jest/fake-timers': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       jest-mock: 30.5.2
 
   '@jest/expect-utils@30.5.2':
@@ -5379,7 +5379,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.5.1
       '@sinonjs/fake-timers': 15.5.0
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       jest-message-util: 30.5.1
       jest-mock: 30.5.2
       jest-util: 30.5.1
@@ -5397,7 +5397,7 @@ snapshots:
 
   '@jest/pattern@30.5.0':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       jest-regex-util: 30.5.0
 
   '@jest/reporters@30.5.2(supports-color@8.1.1)':
@@ -5408,7 +5408,7 @@ snapshots:
       '@jest/transform': 30.5.2(supports-color@8.1.1)
       '@jest/types': 30.5.1
       '@jridgewell/trace-mapping': 0.3.31
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       chalk: 4.1.2
       collect-v8-coverage: 1.0.3
       exit-x: 0.2.2
@@ -5485,7 +5485,7 @@ snapshots:
       '@jest/schemas': 30.5.0
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -6098,7 +6098,7 @@ snapshots:
 
   '@types/jsdom@21.1.7':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       '@types/tough-cookie': 4.0.5
       parse5: 7.3.0
 
@@ -6106,7 +6106,7 @@ snapshots:
 
   '@types/lodash@4.17.28': {}
 
-  '@types/node@26.6.11':
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
@@ -6124,7 +6124,7 @@ snapshots:
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -7045,7 +7045,7 @@ snapshots:
       '@jest/expect': 30.5.2(supports-color@8.1.1)
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       chalk: 4.1.2
       co: 4.6.0
       dedent: 1.7.2
@@ -7065,15 +7065,15 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  jest-cli@30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2)):
+  jest-cli@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)):
     dependencies:
-      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
       chalk: 4.1.2
       exit-x: 0.2.2
       import-local: 3.2.0
-      jest-config: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+      jest-config: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       jest-util: 30.5.1
       jest-validate: 30.5.1
       yargs: 17.7.3
@@ -7084,7 +7084,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  jest-config@30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2)):
+  jest-config@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)):
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@jest/get-type': 30.5.0
@@ -7110,8 +7110,8 @@ snapshots:
       slash: 3.0.0
       strip-json-comments: 3.1.1
     optionalDependencies:
-      '@types/node': 26.6.11
-      ts-node: 10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2)
+      '@types/node': 26.6.12
+      ts-node: 10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
@@ -7152,7 +7152,7 @@ snapshots:
       '@jest/environment': 30.5.2
       '@jest/fake-timers': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       jest-mock: 30.5.2
       jest-util: 30.5.1
       jest-validate: 30.5.1
@@ -7161,7 +7161,7 @@ snapshots:
     dependencies:
       '@jest/types': 30.5.1
       '@parcel/watcher': 2.6.0
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       anymatch: 3.1.3
       fb-watchman: 2.0.4
       fdir: 6.5.0(picomatch@4.0.7)
@@ -7200,7 +7200,7 @@ snapshots:
     dependencies:
       '@jest/expect-utils': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       jest-util: 30.5.1
 
   jest-regex-util@30.5.0: {}
@@ -7230,7 +7230,7 @@ snapshots:
       '@jest/test-result': 30.5.2
       '@jest/transform': 30.5.2(supports-color@8.1.1)
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       chalk: 4.1.2
       emittery: 0.13.1
       exit-x: 0.2.2
@@ -7258,7 +7258,7 @@ snapshots:
       '@jest/test-result': 30.5.2
       '@jest/transform': 30.5.2(supports-color@8.1.1)
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       chalk: 4.1.2
       cjs-module-lexer: 2.3.0
       collect-v8-coverage: 1.0.3
@@ -7311,7 +7311,7 @@ snapshots:
   jest-util@30.5.1:
     dependencies:
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       chalk: 4.1.2
       ci-info: 4.5.0
       graceful-fs: 4.2.12
@@ -7330,7 +7330,7 @@ snapshots:
     dependencies:
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       emittery: 0.13.1
@@ -7339,18 +7339,18 @@ snapshots:
 
   jest-worker@30.5.1:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       '@ungap/structured-clone': 1.4.0
       jest-util: 30.5.1
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
-  jest@30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2)):
+  jest@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)):
     dependencies:
-      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
       '@jest/types': 30.5.1
       import-local: 3.2.0
-      jest-cli: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2))
+      jest-cli: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
@@ -7513,12 +7513,12 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@2.7.6(@types/node@26.6.11)(typescript@7.0.2):
+  msw@2.7.6(@types/node@26.6.12)(typescript@7.0.2):
     dependencies:
       '@bundled-es-modules/cookie': 2.0.1
       '@bundled-es-modules/statuses': 1.0.1
       '@bundled-es-modules/tough-cookie': 0.1.6
-      '@inquirer/confirm': 5.1.21(@types/node@26.6.11)
+      '@inquirer/confirm': 5.1.21(@types/node@26.6.12)
       '@mswjs/interceptors': 0.37.6
       '@open-draft/deferred-promise': 2.2.0
       '@open-draft/until': 2.1.0
@@ -8110,14 +8110,14 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.11)(typescript@7.0.2):
+  ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       '@tsconfig/node10': 1.0.14
       '@tsconfig/node12': 1.0.11
       '@tsconfig/node14': 1.0.3
       '@tsconfig/node16': 1.0.4
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       acorn: 8.19.0
       acorn-walk: 8.3.5
       arg: 4.1.3
