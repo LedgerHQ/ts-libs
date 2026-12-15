@@ -1,5 +1,21 @@
 # @ledgerhq/hw-ledger-key-ring-protocol
 
+## 1.2.1
+
+### Patch Changes
+
+- [#265](https://github.com/LedgerHQ/ts-libs/pull/265) [`0d3f27c`](https://github.com/LedgerHQ/ts-libs/commit/0d3f27c84efc2198240ec98af271ad8324e64ac1) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - chore(deps): update dependency @noble/ciphers to v2.5.0
+  
+  - Updated `@noble/ciphers` to `2.5.0`
+
+- [#266](https://github.com/LedgerHQ/ts-libs/pull/266) [`4e80370`](https://github.com/LedgerHQ/ts-libs/commit/4e8037018f7415f33e874818a8cce6060a1c2547) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - chore(deps): update dependency @noble/curves to v2.5.0
+  
+  - Updated `@noble/curves` to `2.5.0`
+
+- [#267](https://github.com/LedgerHQ/ts-libs/pull/267) [`fbfd4c1`](https://github.com/LedgerHQ/ts-libs/commit/fbfd4c1b51e0ff91cfc7fbaf4d5e87318ec39944) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - chore(deps): update dependency @noble/hashes to v2.5.0
+  
+  - Updated `@noble/hashes` to `2.5.0`
+
 ## 1.2.0
 
 ### Minor Changes
