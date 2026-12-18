@@ -6,9 +6,7 @@ import { recordTestTrustchainSdk } from "../tests/test-helpers/recordTrustchainS
 import path from "path";
 import expect from "expect";
 
-// Use CJS require so ts-node's CJS hook handles .ts scenario files.
-// Dynamic `import()` would go through Node's native ESM resolver, which
-// does not understand TypeScript paths (broken on Node 22+).
+// Load scenarios through the same CommonJS hook as the runner.
 const requireScenario = createRequire(__filename);
 
 // we force inject expect to allow us to have expect() code in the test-scenarios
