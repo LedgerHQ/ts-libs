@@ -3,6 +3,7 @@ packages:
 
 allowBuilds:
   "@parcel/watcher": false
+  esbuild: false
   keccak: true
   "@swc/core": true
   msw: true
@@ -13,6 +14,7 @@ catalog:
   "@commitlint/cli": "21.3.0"
   "@commitlint/config-conventional": "21.3.0"
   jest-sonar: "0.2.16"
+  tsx: "4.23.16"
   typescript: "7.0.2"
   "@types/node": "26.6.12"
   "@types/jest": "30.0.0"
