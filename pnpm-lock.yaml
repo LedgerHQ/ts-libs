@@ -268,14 +268,14 @@ catalogs:
       specifier: 1.97.0
       version: 1.97.0
     react:
-      specifier: 19.2.3
-      version: 19.2.3
+      specifier: 19.2.9
+      version: 19.2.9
     react-dom:
-      specifier: 19.2.3
-      version: 19.2.3
+      specifier: 19.2.9
+      version: 19.2.9
     react-test-renderer:
-      specifier: 19.2.3
-      version: 19.2.3
+      specifier: 19.2.9
+      version: 19.2.9
     rxjs:
       specifier: 7.8.2
       version: 7.8.2
@@ -421,7 +421,7 @@ importers:
         version: 8.0.0(@testing-library/dom@10.4.2)
       '@testing-library/react':
         specifier: 'catalog:'
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.17)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -445,13 +445,13 @@ importers:
         version: 1.97.0
       react:
         specifier: 'catalog:'
-        version: 19.2.3
+        version: 19.2.9
       react-dom:
         specifier: 'catalog:'
-        version: 19.2.3(react@19.2.3)
+        version: 19.2.9(react@19.2.9)
       react-test-renderer:
         specifier: 'catalog:'
-        version: 19.2.3(react@19.2.3)
+        version: 19.2.9(react@19.2.9)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -4059,10 +4059,10 @@ packages:
   querystringify@2.2.0:
     resolution: {integrity: sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==}
 
-  react-dom@19.2.3:
-    resolution: {integrity: sha512-yELu4WmLPw5Mr/lmeEpox5rw3RETacE++JgHqQzd2dg+YbJuat3jH4ingc+WPZhxaoFzdv9y33G+F7Nl5O0GBg==}
+  react-dom@19.2.9:
+    resolution: {integrity: sha512-YceU74W21fXEHszKBLj16MY0CmvpFKOs60iVrIyW/cCgOPsZJNaB6GVJEtIUqt6AG6EjzKLui5lPRrxAeS328Q==}
     peerDependencies:
-      react: ^19.2.3
+      react: ^19.2.9
 
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
@@ -4073,13 +4073,13 @@ packages:
   react-is@19.3.1:
     resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
-  react-test-renderer@19.2.3:
-    resolution: {integrity: sha512-TMR1LnSFiWZMJkCgNf5ATSvAheTT2NvKIwiVwdBPHxjBI7n/JbWd4gaZ16DVd9foAXdvDz+sB5yxZTwMjPRxpw==}
+  react-test-renderer@19.2.9:
+    resolution: {integrity: sha512-u1Ij3BK/ub7Wg+Z43mx/VPM2zgGD7n0bx8Y47cimjAY5Q4kA5grk6/sfTsYVW9DdBBB6oseywFhgAGLUPd2mHA==}
     peerDependencies:
-      react: ^19.2.3
+      react: ^19.2.9
 
-  react@19.2.3:
-    resolution: {integrity: sha512-Ku/hhYbVjOQnXDZFv2+RibmLFGwFdeeKHFcOTlrt7xplBnya5OGn/hIRDsqDiSUcfORsDC7MPxwork8jBwsIWA==}
+  react@19.2.9:
+    resolution: {integrity: sha512-RuLdAokXv3sRmZa2/N8QH0KmTBIgDKC+buRUikGqow31+mGSGidLCX2o4XFq8OV+xBFWfhM9DVgTq1PPHADH4w==}
     engines: {node: '>=0.10.0'}
 
   readable-stream@3.6.2:
@@ -6030,12 +6030,12 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.17)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)':
     dependencies:
       '@babel/runtime': 7.29.19
       '@testing-library/dom': 10.4.2
-      react: 19.2.3
-      react-dom: 19.2.3(react@19.2.3)
+      react: 19.2.9
+      react-dom: 19.2.9(react@19.2.9)
     optionalDependencies:
       '@types/react': 19.2.17
 
@@ -7875,9 +7875,9 @@ snapshots:
 
   querystringify@2.2.0: {}
 
-  react-dom@19.2.3(react@19.2.3):
+  react-dom@19.2.9(react@19.2.9):
     dependencies:
-      react: 19.2.3
+      react: 19.2.9
       scheduler: 0.27.0
 
   react-is@17.0.2: {}
@@ -7886,13 +7886,13 @@ snapshots:
 
   react-is@19.3.1: {}
 
-  react-test-renderer@19.2.3(react@19.2.3):
+  react-test-renderer@19.2.9(react@19.2.9):
     dependencies:
-      react: 19.2.3
+      react: 19.2.9
       react-is: 19.3.1
       scheduler: 0.27.0
 
-  react@19.2.3: {}
+  react@19.2.9: {}
 
   readable-stream@3.6.2:
     dependencies:
