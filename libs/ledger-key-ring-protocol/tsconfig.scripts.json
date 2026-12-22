@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "node_modules/.cache/scripts",
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["scripts/**/*", "tests/**/*"]
+}

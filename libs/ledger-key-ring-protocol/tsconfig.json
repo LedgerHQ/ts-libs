@@ -7,5 +7,5 @@
     "types": ["node", "jest"],
     "outDir": "lib"
   },
-  "include": ["src/**/*", "tests/**/*"]
+  "include": ["src/**/*", "tests/**/*", "scripts/**/*"]
 }
