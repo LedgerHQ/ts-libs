@@ -208,8 +208,8 @@ catalogs:
       specifier: 2.5.0
       version: 2.5.0
     '@swc/core':
-      specifier: 1.16.30
-      version: 1.16.30
+      specifier: 1.16.31
+      version: 1.16.31
     '@swc/jest':
       specifier: 0.2.39
       version: 0.2.39
@@ -232,8 +232,8 @@ catalogs:
       specifier: 26.6.12
       version: 26.6.12
     '@types/react':
-      specifier: 19.2.17
-      version: 19.2.17
+      specifier: 19.2.18
+      version: 19.2.18
     '@types/semver':
       specifier: 7.8.0
       version: 7.8.0
@@ -313,7 +313,7 @@ importers:
         version: 6.55.0(@clack/prompts@1.9.0)
       nx:
         specifier: 24.1.1
-        version: 24.1.1(@swc/core@1.16.30)(typescript@7.0.2)
+        version: 24.1.1(@swc/core@1.16.31)(typescript@7.0.2)
       oxfmt:
         specifier: 'catalog:'
         version: 0.82.0
@@ -335,10 +335,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -347,7 +347,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -369,10 +369,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -384,7 +384,7 @@ importers:
         version: 7.8.0
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -409,10 +409,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@testing-library/dom':
         specifier: 'catalog:'
         version: 10.4.2
@@ -421,7 +421,7 @@ importers:
         version: 8.0.0(@testing-library/dom@10.4.2)
       '@testing-library/react':
         specifier: 'catalog:'
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.18)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -430,10 +430,10 @@ importers:
         version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
-        version: 19.2.17
+        version: 19.2.18
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-environment-jsdom:
         specifier: 'catalog:'
         version: 30.5.2(supports-color@8.1.1)
@@ -476,10 +476,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -488,7 +488,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -519,10 +519,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -531,7 +531,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -556,10 +556,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -568,7 +568,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -596,10 +596,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -608,7 +608,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -663,10 +663,10 @@ importers:
         version: 0.4.1(@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2))
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -687,7 +687,7 @@ importers:
         version: 3.2.0
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -699,7 +699,7 @@ importers:
         version: 1.97.0
       ts-node:
         specifier: 10.9.2
-        version: 10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)
+        version: 10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -715,10 +715,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -730,7 +730,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-environment-jsdom:
         specifier: 'catalog:'
         version: 30.5.2(supports-color@8.1.1)
@@ -752,10 +752,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -764,7 +764,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -779,10 +779,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -791,7 +791,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -816,10 +816,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -831,7 +831,7 @@ importers:
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -850,10 +850,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -862,7 +862,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -877,10 +877,10 @@ importers:
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -889,7 +889,7 @@ importers:
         version: 26.6.12
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -914,10 +914,10 @@ importers:
         version: 2.0.0
       '@swc/core':
         specifier: 'catalog:'
-        version: 1.16.30
+        version: 1.16.31
       '@swc/jest':
         specifier: 'catalog:'
-        version: 0.2.39(@swc/core@1.16.30)
+        version: 0.2.39(@swc/core@1.16.31)
       '@types/jest':
         specifier: 'catalog:'
         version: 30.0.0
@@ -929,7 +929,7 @@ importers:
         version: 3.0.2(typescript@7.0.2)
       jest:
         specifier: 'catalog:'
-        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+        version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-sonar:
         specifier: 'catalog:'
         version: 0.2.16
@@ -2300,86 +2300,86 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@swc/core-darwin-arm64@1.16.30':
-    resolution: {integrity: sha512-u9w+L5XQmCgMBVikisnfVM71+zg6+mrAJDTHNwYjJ51PWB6nrEkrluWBC9bRBAagk4FMvd7BKHpQYwyKS52pcQ==}
+  '@swc/core-darwin-arm64@1.16.31':
+    resolution: {integrity: sha512-F9jcVCyk1qUmmDI0WRGvof4AE29XmDQo+fL+u6EceMWNMJZV68g1FZfnnSWBFLBTmPfiJD+iJI+nS2S1z97oHA==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@swc/core-darwin-x64@1.16.30':
-    resolution: {integrity: sha512-FPBjZVaDLi+wq9fmUpk1NyHjbzW2w/bNGzU/rkzwinHVWZpBIcJV131N6QLxf9Nu64zuBMxgmc13CCUWCT2K+w==}
+  '@swc/core-darwin-x64@1.16.31':
+    resolution: {integrity: sha512-mBTOiapeW0E1OekY+xogzzf8FY5yvSrRERxoFzig5Ojw1PjBZhdghFmW8JwxszBXUvlDTKtUp6s6CrmDwc8CQg==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [darwin]
 
-  '@swc/core-linux-arm-gnueabihf@1.16.30':
-    resolution: {integrity: sha512-1duWjcCShS05QJW5wr1Ip9QShlybwY5elmOXhMtiwIWduZWEibkwsnYclsQfPB/DbxflnIYacDyGzP3EBCUW0w==}
+  '@swc/core-linux-arm-gnueabihf@1.16.31':
+    resolution: {integrity: sha512-sGH6ncuD/i+DT5o+oNMZOQivczFl37Cv/eKsyK3W26Y/zXNQ8bIyUNnPqCewGhXsaVfuyEwHja4Kly7tct11xg==}
     engines: {node: '>=10'}
     cpu: [arm]
     os: [linux]
 
-  '@swc/core-linux-arm64-gnu@1.16.30':
-    resolution: {integrity: sha512-qbRovbEs4wkbU7oVe+tZau9g+Ni5Ib/N5RfnsudzPTRpsCWhR+Okk04H9snXNskZZ3cowEHncCXffX05xPeJUg==}
+  '@swc/core-linux-arm64-gnu@1.16.31':
+    resolution: {integrity: sha512-TpHFuaV2VH1YNtucHE3X+BMr9CW0ZY4DgH3EKhqxGwu0nOD6IC/g3U14toqnaYJMF8oE1ShaGigeJNZ8YgdPIQ==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@swc/core-linux-arm64-musl@1.16.30':
-    resolution: {integrity: sha512-Tt61XV8Pls+P1j7B/isKJGh7JD3zd9/Nugzfc77bdM9in2otEj+aT40fyTEWWgAyuj9ag2ZqjigQF/SkXTLIvg==}
+  '@swc/core-linux-arm64-musl@1.16.31':
+    resolution: {integrity: sha512-OmL1/npbQLg6T0SLMArdGoTsc+5sSj8nWA6xTO+qqYGnTVclkKVjt66eQWgbgECGRZOfugxMOq3ODQ0pHFWsWw==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@swc/core-linux-ppc64-gnu@1.16.30':
-    resolution: {integrity: sha512-7jR8lvFbDkf/nFTq3EVX27l5eKsAxT3QrHXnBzTrgE8k9dYsaU15JN7Yd9gKT36WWKbk++gCu/hovMEiIKS8Qw==}
+  '@swc/core-linux-ppc64-gnu@1.16.31':
+    resolution: {integrity: sha512-CGM2g6sFGvKG9cOYbW9zb/p2qU9BLcBiLMoTiNzn5HHObvgZ2XB/3ooYvH+dE2wc790Kf9aH2XGbOHFYSOhZ7g==}
     engines: {node: '>=10'}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@swc/core-linux-s390x-gnu@1.16.30':
-    resolution: {integrity: sha512-YtKLDkdYw/01PY30foTwgANGUMb7uZ96gfssYP7jk803OvILSPMmOnfd/J7Zyvm47nCYycD74JpSfb2kyf6Fdg==}
+  '@swc/core-linux-s390x-gnu@1.16.31':
+    resolution: {integrity: sha512-8N33/3IPZP9mkIwbqW7fET2zsw7dRS7kYpchO98XUFvRrmXIFO1puCfM2hzw8/qVGcPNbz9w1XkuiL7+/op/cw==}
     engines: {node: '>=10'}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@swc/core-linux-x64-gnu@1.16.30':
-    resolution: {integrity: sha512-em6FZ5Zt2F5lyVwIeM5gsKUwrHKjI4WLPxN++vvm1oUPSIlx4KkWGM2gGatZdCprwbaA+9X1IXmaNGWQLvEN8w==}
+  '@swc/core-linux-x64-gnu@1.16.31':
+    resolution: {integrity: sha512-+q5W0T0jUIS0GX6h73PVfN2Nj1BpUoMuCouend7K48+BEIxj2fM4IxKD49ymHRmUeYWbSNVk2SovCPOC0iAF/w==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@swc/core-linux-x64-musl@1.16.30':
-    resolution: {integrity: sha512-TopnS22TuWA9X4Rs6NXpKaBt+AfZMeKX9ii4cd8LQ2rpnQyvZBIgCyUAvcwlfzWNF5L3+Dv+3BtaEIw6X2sNYw==}
+  '@swc/core-linux-x64-musl@1.16.31':
+    resolution: {integrity: sha512-yoKdJeDV4h8XtSA4rqFembhjYA3LS0aG17yjgkhl8xYV8PFMvV+BZNqC8SlbHfXgz20ooWppT/BqVXkQhLvMZQ==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@swc/core-win32-arm64-msvc@1.16.30':
-    resolution: {integrity: sha512-7SHSpbsPmAbUeO/8RMraFbCM1BJgX/WflMLvGx4g/j+dpQ+1HJ0HDzsqdA/lGpfPBZ5mUGXe3VIyGjaYC2UVDQ==}
+  '@swc/core-win32-arm64-msvc@1.16.31':
+    resolution: {integrity: sha512-jKNRSl4km/vY04DyZMWpt57Pyn8i8DPR0Y5+3j0lMs6qv6cxpYWVAKOuAhH/NUQUJEx85QmfFCpf2Bkp9k7LSQ==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [win32]
 
-  '@swc/core-win32-ia32-msvc@1.16.30':
-    resolution: {integrity: sha512-NdkAcPlD109myl4rgDfNLRVWzZlTEsn7lkfDzUMj4KcsaDh8G3txbHe2SsVvlpX1gFv6uHXIgHvJLeVYtSo0dQ==}
+  '@swc/core-win32-ia32-msvc@1.16.31':
+    resolution: {integrity: sha512-lLJmewmSpeehj7jz5E6KHEcFohb/9Uf3l1F5ryg9RPMy0laPCP5HqhhSQujrjwiCURQba2SWapaiUaKC8ISEUw==}
     engines: {node: '>=10'}
     cpu: [ia32]
     os: [win32]
 
-  '@swc/core-win32-x64-msvc@1.16.30':
-    resolution: {integrity: sha512-8eS+HpCRjcTIGCwSWjqrJ6o75thdfJ9NLfIsZT87cg7Tp0tiDYbbBvsM6r2Plv48h5I/QmfGg1Gin2AMoIUa5w==}
+  '@swc/core-win32-x64-msvc@1.16.31':
+    resolution: {integrity: sha512-txCwGIhtQtYk9RbP+2Cs1yLCgsgavyhg2mLiqbE7yD0vCq12jN+WqaWg/J+AJtK//PG+Exd6wElgLxZiaHJeSw==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [win32]
 
-  '@swc/core@1.16.30':
-    resolution: {integrity: sha512-yUp6DH1NHGH0TTGuIzygO4LF9Vfmz3rDx/o0gbhVNHS/RWnBVtyp8rDBojWGpEZLqxw6VJKuhjc6IgIfa3Q8gQ==}
+  '@swc/core@1.16.31':
+    resolution: {integrity: sha512-TKiYGmFJSgG6/iqXLk0GQz60TobfZ0afWzibSdmYlS9Djl6d/v/r26QssWtM0iZj+dzj8IJriAGvsqtMc/xiyA==}
     engines: {node: '>=10'}
     peerDependencies:
       '@swc/helpers': '>=0.5.17'
@@ -2488,8 +2488,8 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@types/react@19.2.17':
-    resolution: {integrity: sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw==}
+  '@types/react@19.2.18':
+    resolution: {integrity: sha512-AnzbBERsrLKtk2XSfTbYRLjQPdy116Sty4q+T+Bp3IC4l6jNBvreVPAHmpq9qhXQM7CXZPjLVmGMw9sy+hxQ3w==}
 
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
@@ -5302,7 +5302,7 @@ snapshots:
       jest-util: 30.5.1
       slash: 3.0.0
 
-  '@jest/core@30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))':
+  '@jest/core@30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))':
     dependencies:
       '@jest/console': 30.5.2
       '@jest/pattern': 30.5.0
@@ -5318,7 +5318,7 @@ snapshots:
       fast-json-stable-stringify: 2.1.0
       graceful-fs: 4.2.12
       jest-changed-files: 30.5.1
-      jest-config: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+      jest-config: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-haste-map: 30.5.1
       jest-message-util: 30.5.1
       jest-regex-util: 30.5.0
@@ -5942,66 +5942,66 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@swc/core-darwin-arm64@1.16.30':
+  '@swc/core-darwin-arm64@1.16.31':
     optional: true
 
-  '@swc/core-darwin-x64@1.16.30':
+  '@swc/core-darwin-x64@1.16.31':
     optional: true
 
-  '@swc/core-linux-arm-gnueabihf@1.16.30':
+  '@swc/core-linux-arm-gnueabihf@1.16.31':
     optional: true
 
-  '@swc/core-linux-arm64-gnu@1.16.30':
+  '@swc/core-linux-arm64-gnu@1.16.31':
     optional: true
 
-  '@swc/core-linux-arm64-musl@1.16.30':
+  '@swc/core-linux-arm64-musl@1.16.31':
     optional: true
 
-  '@swc/core-linux-ppc64-gnu@1.16.30':
+  '@swc/core-linux-ppc64-gnu@1.16.31':
     optional: true
 
-  '@swc/core-linux-s390x-gnu@1.16.30':
+  '@swc/core-linux-s390x-gnu@1.16.31':
     optional: true
 
-  '@swc/core-linux-x64-gnu@1.16.30':
+  '@swc/core-linux-x64-gnu@1.16.31':
     optional: true
 
-  '@swc/core-linux-x64-musl@1.16.30':
+  '@swc/core-linux-x64-musl@1.16.31':
     optional: true
 
-  '@swc/core-win32-arm64-msvc@1.16.30':
+  '@swc/core-win32-arm64-msvc@1.16.31':
     optional: true
 
-  '@swc/core-win32-ia32-msvc@1.16.30':
+  '@swc/core-win32-ia32-msvc@1.16.31':
     optional: true
 
-  '@swc/core-win32-x64-msvc@1.16.30':
+  '@swc/core-win32-x64-msvc@1.16.31':
     optional: true
 
-  '@swc/core@1.16.30':
+  '@swc/core@1.16.31':
     dependencies:
       '@swc/counter': 0.1.3
       '@swc/types': 0.1.28
     optionalDependencies:
-      '@swc/core-darwin-arm64': 1.16.30
-      '@swc/core-darwin-x64': 1.16.30
-      '@swc/core-linux-arm-gnueabihf': 1.16.30
-      '@swc/core-linux-arm64-gnu': 1.16.30
-      '@swc/core-linux-arm64-musl': 1.16.30
-      '@swc/core-linux-ppc64-gnu': 1.16.30
-      '@swc/core-linux-s390x-gnu': 1.16.30
-      '@swc/core-linux-x64-gnu': 1.16.30
-      '@swc/core-linux-x64-musl': 1.16.30
-      '@swc/core-win32-arm64-msvc': 1.16.30
-      '@swc/core-win32-ia32-msvc': 1.16.30
-      '@swc/core-win32-x64-msvc': 1.16.30
+      '@swc/core-darwin-arm64': 1.16.31
+      '@swc/core-darwin-x64': 1.16.31
+      '@swc/core-linux-arm-gnueabihf': 1.16.31
+      '@swc/core-linux-arm64-gnu': 1.16.31
+      '@swc/core-linux-arm64-musl': 1.16.31
+      '@swc/core-linux-ppc64-gnu': 1.16.31
+      '@swc/core-linux-s390x-gnu': 1.16.31
+      '@swc/core-linux-x64-gnu': 1.16.31
+      '@swc/core-linux-x64-musl': 1.16.31
+      '@swc/core-win32-arm64-msvc': 1.16.31
+      '@swc/core-win32-ia32-msvc': 1.16.31
+      '@swc/core-win32-x64-msvc': 1.16.31
 
   '@swc/counter@0.1.3': {}
 
-  '@swc/jest@0.2.39(@swc/core@1.16.30)':
+  '@swc/jest@0.2.39(@swc/core@1.16.31)':
     dependencies:
       '@jest/create-cache-key-function': 30.5.1
-      '@swc/core': 1.16.30
+      '@swc/core': 1.16.31
       '@swc/counter': 0.1.3
       jsonc-parser: 3.3.1
 
@@ -6030,14 +6030,14 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react@19.2.18)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@babel/runtime': 7.29.19
       '@testing-library/dom': 10.4.2
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
     optionalDependencies:
-      '@types/react': 19.2.17
+      '@types/react': 19.2.18
 
   '@tsconfig/node10@1.0.14': {}
 
@@ -6110,7 +6110,7 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react@19.2.17':
+  '@types/react@19.2.18':
     dependencies:
       csstype: 3.2.4
 
@@ -7065,15 +7065,15 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  jest-cli@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)):
+  jest-cli@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2)):
     dependencies:
-      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
       chalk: 4.1.2
       exit-x: 0.2.2
       import-local: 3.2.0
-      jest-config: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+      jest-config: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       jest-util: 30.5.1
       jest-validate: 30.5.1
       yargs: 17.7.3
@@ -7084,7 +7084,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  jest-config@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)):
+  jest-config@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2)):
     dependencies:
       '@babel/core': 7.29.19(supports-color@8.1.1)
       '@jest/get-type': 30.5.0
@@ -7111,7 +7111,7 @@ snapshots:
       strip-json-comments: 3.1.1
     optionalDependencies:
       '@types/node': 26.6.12
-      ts-node: 10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)
+      ts-node: 10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
@@ -7345,12 +7345,12 @@ snapshots:
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
-  jest@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2)):
+  jest@30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2)):
     dependencies:
-      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+      '@jest/core': 30.5.2(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
       '@jest/types': 30.5.1
       import-local: 3.2.0
-      jest-cli: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2))
+      jest-cli: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2))
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
@@ -7562,7 +7562,7 @@ snapshots:
 
   nwsapi@2.2.28: {}
 
-  nx@24.1.1(@swc/core@1.16.30)(typescript@7.0.2):
+  nx@24.1.1(@swc/core@1.16.31)(typescript@7.0.2):
     dependencies:
       '@clack/core': 1.4.3
       '@clack/prompts': 1.7.0
@@ -7664,7 +7664,7 @@ snapshots:
       '@nx/nx-linux-x64-musl': 24.1.1
       '@nx/nx-win32-arm64-msvc': 24.1.1
       '@nx/nx-win32-x64-msvc': 24.1.1
-      '@swc/core': 1.16.30
+      '@swc/core': 1.16.31
       typescript: 7.0.2
 
   once@1.4.0:
@@ -8110,7 +8110,7 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  ts-node@10.9.2(@swc/core@1.16.30)(@types/node@26.6.12)(typescript@7.0.2):
+  ts-node@10.9.2(@swc/core@1.16.31)(@types/node@26.6.12)(typescript@7.0.2):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       '@tsconfig/node10': 1.0.14
@@ -8128,7 +8128,7 @@ snapshots:
       v8-compile-cache-lib: 3.0.1
       yn: 3.1.1
     optionalDependencies:
-      '@swc/core': 1.16.30
+      '@swc/core': 1.16.31
 
   tsconfig-paths@4.2.0:
     dependencies:
