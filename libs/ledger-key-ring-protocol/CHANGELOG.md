@@ -1,5 +1,13 @@
 # @ledgerhq/ledger-key-ring-protocol
 
+## 1.4.1
+
+### Patch Changes
+
+- [#282](https://github.com/LedgerHQ/ts-libs/pull/282) [`4fc67d2`](https://github.com/LedgerHQ/ts-libs/commit/4fc67d2eaa378fbec4c6e87d9f05a91c8647d16c) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - Remove the unused `api` field from `MockSDK`.
+- Updated dependencies [[`ccdf6c5`](https://github.com/LedgerHQ/ts-libs/commit/ccdf6c5ef23fde06edae0f904799d512460bc5a8)]:
+  - @ledgerhq/hw-ledger-key-ring-protocol@1.2.2
+
 ## 1.4.0
 
 ### Minor Changes

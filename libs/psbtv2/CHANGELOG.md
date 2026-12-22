@@ -1,5 +1,14 @@
 # @ledgerhq/psbtv2
 
+## 0.7.1
+
+### Patch Changes
+
+- [#282](https://github.com/LedgerHQ/ts-libs/pull/282) [`ccdf6c5`](https://github.com/LedgerHQ/ts-libs/commit/ccdf6c5ef23fde06edae0f904799d512460bc5a8) Thanks [@renovate-operator-ledger](https://github.com/apps/renovate-operator-ledger)! - chore(deps): update tooling (minor)
+  
+  - Updated `oxlint` to `1.98.0`
+  - Updated `typescript` to `7.1.2`
+
 ## 0.7.0
 
 ### Minor Changes
