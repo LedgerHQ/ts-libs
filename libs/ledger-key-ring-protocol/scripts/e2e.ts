@@ -1,13 +1,9 @@
 /* oxlint-disable eslint/no-console */
 import fsPromises from "fs/promises";
-import { createRequire } from "module";
 import { listen } from "@ledgerhq/logs";
 import { recordTestTrustchainSdk } from "../tests/test-helpers/recordTrustchainSdkTests";
 import path from "path";
 import expect from "expect";
-
-// Load scenarios through the same CommonJS hook as the runner.
-const requireScenario = createRequire(__filename);
 
 // we force inject expect to allow us to have expect() code in the test-scenarios
 (global as any).expect = expect;
@@ -20,15 +16,14 @@ if (!coinapps) {
 }
 
 async function main() {
-  const scenarioFolder = path.join(__dirname, "../tests/scenarios");
-  const mockFolder = path.join(__dirname, "../mocks/scenarios");
+  const scenarioFolder = path.resolve("tests/scenarios");
+  const mockFolder = path.resolve("mocks/scenarios");
   const files = await fsPromises.readdir(scenarioFolder);
 
   for (const file of files) {
     if (file.endsWith(".ts") && !file.startsWith("_")) {
       const slug = file.slice(0, -3);
-      const e2eFile = path.join(scenarioFolder, file);
-      const mod = requireScenario(e2eFile);
+      const mod = await import(`../tests/scenarios/${slug}.js`);
       const scenario = mod.scenario;
       const snapshotFile = path.join(mockFolder, slug + ".json");
       const snapshotFileExists = await exists(snapshotFile);

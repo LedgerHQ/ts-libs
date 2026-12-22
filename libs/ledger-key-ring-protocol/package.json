@@ -93,7 +93,6 @@
     "jest-sonar": "catalog:",
     "msw": "catalog:",
     "oxlint": "catalog:",
-    "tsx": "catalog:",
     "typescript": "catalog:",
     "ws": "catalog:"
   },
@@ -104,8 +103,8 @@
     "test": "jest --passWithNoTests",
     "coverage": "jest --coverage --passWithNoTests",
     "clean": "rm -rf lib lib-es",
-    "e2e": "tsx scripts/e2e.ts",
-    "keycloak-auth": "tsx scripts/keycloakAuth.ts"
+    "e2e": "tsc -p tsconfig.scripts.json && node node_modules/.cache/scripts/scripts/e2e.js",
+    "keycloak-auth": "tsc -p tsconfig.scripts.json && node node_modules/.cache/scripts/scripts/keycloakAuth.js"
   },
   "files": [
     "lib",
