@@ -317,6 +317,9 @@ export class PsbtV2 {
     if (!buf.readSlice(5).equals(PSBT_MAGIC_BYTES)) {
       throw new Error("Invalid magic bytes");
     }
+    this.globalMap = new Map();
+    this.inputMaps = [];
+    this.outputMaps = [];
     while (this.readKeyPair(this.globalMap, buf));
     for (let i = 0; i < this.getGlobalInputCount(); i++) {
       this.inputMaps[i] = new Map();
@@ -325,6 +328,9 @@ export class PsbtV2 {
     for (let i = 0; i < this.getGlobalOutputCount(); i++) {
       this.outputMaps[i] = new Map();
       while (this.readKeyPair(this.outputMaps[i], buf));
+    }
+    if (buf.offset !== psbt.length) {
+      throw new Error("Unexpected trailing data after the PSBT");
     }
   }
 
@@ -545,6 +551,9 @@ export class PsbtV2 {
     const keyType = buf.readUInt8();
     const keyData = buf.readSlice(keyLen - 1);
     const value = buf.readVarSlice();
+    if (map.has(new Key(keyType, keyData).toString())) {
+      throw new Error("Duplicate key in PSBT map");
+    }
     set(map, keyType, keyData, value);
     return true;
   }

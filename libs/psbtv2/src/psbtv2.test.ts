@@ -1,6 +1,21 @@
 import { NoSuchEntry, PsbtV2, psbtGlobal, psbtIn, psbtOut, parseBip32Path } from "./psbtv2";
 import { Psbt, networks } from "bitcoinjs-lib";
 
+const pair = (key: number[], value: number[]) =>
+  Buffer.from([key.length, ...key, value.length, ...value]);
+const map = (...pairs: Buffer[]) => Buffer.concat([...pairs, Buffer.from([0])]);
+const psbtWithMaps = (globalPairs: Buffer[], inputPairs: Buffer[], outputPairs: Buffer[]) =>
+  Buffer.concat([
+    Buffer.from("70736274ff", "hex"),
+    map(...globalPairs),
+    map(...inputPairs),
+    map(...outputPairs),
+  ]);
+const requiredGlobalPairs = () => [
+  pair([psbtGlobal.INPUT_COUNT], [1]),
+  pair([psbtGlobal.OUTPUT_COUNT], [1]),
+];
+
 describe("PsbtV2", () => {
   it("deserializes a psbt and reserializes it unchanged", async () => {
     const psbtBuf = Buffer.from(
@@ -12,6 +27,62 @@ describe("PsbtV2", () => {
     psbt.deserialize(psbtBuf);
 
     expect(psbt.serialize()).toEqual(psbtBuf);
+  });
+
+  it("replaces state when deserializing multiple payloads with the same instance", () => {
+    const first = psbtWithMaps(
+      [...requiredGlobalPairs(), pair([psbtGlobal.FALLBACK_LOCKTIME], [1, 0, 0, 0])],
+      [],
+      [],
+    );
+    const second = psbtWithMaps(
+      [...requiredGlobalPairs(), pair([psbtGlobal.FALLBACK_LOCKTIME], [2, 0, 0, 0])],
+      [],
+      [],
+    );
+    const psbt = new PsbtV2();
+
+    psbt.deserialize(first);
+    psbt.deserialize(first);
+    psbt.deserialize(second);
+
+    expect(psbt.getGlobalFallbackLocktime()).toBe(2);
+  });
+
+  it.each([
+    [
+      "global",
+      psbtWithMaps([...requiredGlobalPairs(), pair([psbtGlobal.INPUT_COUNT], [2])], [], []),
+    ],
+    [
+      "input",
+      psbtWithMaps(
+        requiredGlobalPairs(),
+        [pair([psbtIn.SEQUENCE], [1]), pair([psbtIn.SEQUENCE], [2])],
+        [],
+      ),
+    ],
+    [
+      "output",
+      psbtWithMaps(
+        requiredGlobalPairs(),
+        [],
+        [pair([psbtOut.AMOUNT], [1]), pair([psbtOut.AMOUNT], [2])],
+      ),
+    ],
+  ])("rejects duplicate keys in the %s map", (_mapName, serialized) => {
+    expect(() => new PsbtV2().deserialize(serialized)).toThrow("Duplicate key in PSBT map");
+  });
+
+  it("rejects trailing data after the final output map", () => {
+    const serialized = Buffer.concat([
+      psbtWithMaps(requiredGlobalPairs(), [], []),
+      Buffer.from([0]),
+    ]);
+
+    expect(() => new PsbtV2().deserialize(serialized)).toThrow(
+      "Unexpected trailing data after the PSBT",
+    );
   });
 
   describe("getPsbtVersionNumber", () => {
