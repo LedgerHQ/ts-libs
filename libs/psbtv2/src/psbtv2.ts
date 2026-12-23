@@ -317,6 +317,9 @@ export class PsbtV2 {
     if (!buf.readSlice(5).equals(PSBT_MAGIC_BYTES)) {
       throw new Error("Invalid magic bytes");
     }
+    this.globalMap = new Map();
+    this.inputMaps = [];
+    this.outputMaps = [];
     while (this.readKeyPair(this.globalMap, buf));
     for (let i = 0; i < this.getGlobalInputCount(); i++) {
       this.inputMaps[i] = new Map();

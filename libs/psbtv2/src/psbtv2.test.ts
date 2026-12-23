@@ -29,6 +29,26 @@ describe("PsbtV2", () => {
     expect(psbt.serialize()).toEqual(psbtBuf);
   });
 
+  it("replaces state when deserializing multiple payloads with the same instance", () => {
+    const first = psbtWithMaps(
+      [...requiredGlobalPairs(), pair([psbtGlobal.FALLBACK_LOCKTIME], [1, 0, 0, 0])],
+      [],
+      [],
+    );
+    const second = psbtWithMaps(
+      [...requiredGlobalPairs(), pair([psbtGlobal.FALLBACK_LOCKTIME], [2, 0, 0, 0])],
+      [],
+      [],
+    );
+    const psbt = new PsbtV2();
+
+    psbt.deserialize(first);
+    psbt.deserialize(first);
+    psbt.deserialize(second);
+
+    expect(psbt.getGlobalFallbackLocktime()).toBe(2);
+  });
+
   it.each([
     [
       "global",
