@@ -326,6 +326,9 @@ export class PsbtV2 {
       this.outputMaps[i] = new Map();
       while (this.readKeyPair(this.outputMaps[i], buf));
     }
+    if (buf.offset !== psbt.length) {
+      throw new Error("Unexpected trailing data after the PSBT");
+    }
   }
 
   /**
@@ -545,6 +548,9 @@ export class PsbtV2 {
     const keyType = buf.readUInt8();
     const keyData = buf.readSlice(keyLen - 1);
     const value = buf.readVarSlice();
+    if (map.has(new Key(keyType, keyData).toString())) {
+      throw new Error("Duplicate key in PSBT map");
+    }
     set(map, keyType, keyData, value);
     return true;
   }
