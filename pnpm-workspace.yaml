@@ -20,7 +20,7 @@ catalog:
   "@types/jest": "30.0.0"
   jest: "30.5.2"
   "@swc/jest": "0.2.39"
-  "@swc/core": "1.16.31"
+  "@swc/core": "1.16.32"
   msw: "2.7.6"
   oxlint: "1.98.0"
   oxfmt: "0.83.0"
